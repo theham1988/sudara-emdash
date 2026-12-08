@@ -1,0 +1,729 @@
+<!-- Sudara Phuket landing page v4 (invest) - built 2026-12-08. Paste this entire block into the Squarespace Code Block on /invest-sati/.
+     Prices and availability are hard-coded from the live price list on 8 December 2026: update the hero facts, the availability table and the form bedroom pills when they change. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Cormorant+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<div id="sati-lp" data-variant="invest" lang="en">
+<style>
+#sati-lp{--sage:#677866;--ink:#2B2B2B;--paper:#FBF9F7;--sand:#E4DBD1;--linen:#F1EDE8;--stone:#4C4E4D;--mist:#B3BCB2;--err:#8C4A3C;box-sizing:border-box;margin:0;padding:0;width:100vw;margin-left:calc(-50vw + 50%);font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;font-weight:300;font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+#sati-lp *,#sati-lp *::before,#sati-lp *::after{box-sizing:border-box}
+#sati-lp h1,#sati-lp h2,#sati-lp h3,#sati-lp p,#sati-lp ul,#sati-lp ol,#sati-lp figure,#sati-lp dl,#sati-lp dd{margin:0;padding:0}
+#sati-lp ul,#sati-lp ol{list-style:none}
+#sati-lp h1,#sati-lp h2,#sati-lp .sati-serif{font-family:'Freight Disp','Cormorant Garamond',Georgia,serif;font-weight:400;color:inherit;letter-spacing:-.005em}
+#sati-lp h3{font-family:'Inter Tight',Arial,sans-serif;font-weight:500;font-size:17px;line-height:1.35}
+#sati-lp a{color:var(--sage);text-decoration:underline;text-underline-offset:3px}
+#sati-lp img{display:block;max-width:100%;border:0}
+#sati-lp button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;border-radius:0;margin:0;padding:0}
+#sati-lp input,#sati-lp select{font:inherit;font-weight:300;color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;background:#fff}
+#sati-lp :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#sati-lp .sati-ondark :focus-visible{outline-color:var(--paper)}
+#sati-lp [hidden]{display:none!important}
+#sati-lp .sati-wrap{max-width:1240px;margin:0 auto}
+#sati-lp .sati-sec{padding:104px 56px}
+#sati-lp .sati-h2{font-size:clamp(32px,3.5vw,50px);line-height:1.14;max-width:19em;text-wrap:balance}
+#sati-lp .sati-lede{margin-top:20px;font-size:19px;line-height:1.55;color:var(--stone);max-width:58ch;text-wrap:pretty}
+#sati-lp .sati-ondark .sati-lede{color:rgba(251,249,247,.86)}
+#sati-lp .sati-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:14px 28px;background:var(--sage);color:var(--paper);font-size:16px;font-weight:500;line-height:1.3;transition:background .2s ease,color .2s ease}
+#sati-lp .sati-btn:hover{background:var(--ink)}
+#sati-lp .sati-btn:disabled{opacity:.55;cursor:default}
+#sati-lp .sati-btn--light{background:var(--paper);color:var(--ink)}
+#sati-lp .sati-btn--light:hover{background:var(--sand);color:var(--ink)}
+#sati-lp .sati-link{font-weight:500;color:var(--sage);text-decoration:underline;text-underline-offset:4px;font-size:16px}
+#sati-lp .sati-link:hover{color:var(--ink)}
+/* hero */
+#sati-lp .sati-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:64px;align-items:center;min-height:100vh;padding:56px;overflow:hidden;background:var(--ink)}
+#sati-lp .sati-hero-canvas{position:static}
+#sati-lp .sati-hero-bg{position:absolute;inset:0;z-index:0;background:linear-gradient(155deg,#677866 0%,#4C4E4D 55%,#2B2B2B 100%)}
+#sati-lp .sati-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+#sati-lp .sati-slide.sati-on{opacity:1}
+#sati-lp .sati-slide img,#sati-lp .sati-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#sati-lp .sati-hero-ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,32,30,.78) 0%,rgba(30,32,30,.5) 55%,rgba(30,32,30,.38) 100%)}
+#sati-lp .sati-hero-copy{position:relative;z-index:2;color:var(--paper);max-width:680px}
+#sati-lp .sati-logo{height:32px;width:auto;max-width:none;align-self:flex-start;margin-bottom:56px}
+#sati-lp .sati-hero-copy h1{font-size:clamp(40px,4.7vw,68px);line-height:1.06;text-wrap:balance}
+#sati-lp .sati-hero-copy .sati-sub{margin-top:24px;font-size:19px;line-height:1.55;color:rgba(251,249,247,.92);max-width:50ch;text-wrap:pretty}
+#sati-lp .sati-facts{display:flex;flex-wrap:wrap;margin-top:36px;border-top:1px solid rgba(251,249,247,.35)}
+#sati-lp .sati-facts div{padding:16px 32px 0 0;margin-right:32px;border-right:1px solid rgba(251,249,247,.25)}
+#sati-lp .sati-facts div:last-child{border-right:0;margin-right:0;padding-right:0}
+#sati-lp .sati-facts dt{font-size:14px;color:rgba(251,249,247,.75)}
+#sati-lp .sati-facts dd{font-family:'Freight Disp','Cormorant Garamond',Georgia,serif;font-size:30px;line-height:1.15;margin-top:2px}
+#sati-lp .sati-hero-copy .sati-btn{margin-top:36px;display:none}
+#sati-lp .sati-hero-formcol{position:relative;z-index:2}
+/* form */
+#sati-lp .sati-form-card{background:var(--paper);padding:30px 30px 26px;color:var(--ink)}
+#sati-lp .sati-form-card h2{font-size:29px;line-height:1.15}
+#sati-lp .sati-form-note{font-size:14.5px;color:var(--stone);margin:8px 0 18px;line-height:1.45}
+#sati-lp .sati-progress{display:flex;gap:6px;margin-bottom:18px}
+#sati-lp .sati-progress span{height:3px;flex:1;background:var(--sand)}
+#sati-lp .sati-progress span.sati-cur{background:var(--sage)}
+#sati-lp .sati-field{margin-bottom:14px}
+#sati-lp .sati-lab{display:block;font-size:14.5px;font-weight:500;color:var(--ink);margin-bottom:7px}
+#sati-lp .sati-in{width:100%;border:1px solid var(--mist);padding:12px 12px;font-size:16px;line-height:1.3}
+#sati-lp .sati-in:focus{border-color:var(--sage)}
+#sati-lp .sati-invalid{border-color:var(--err)!important}
+#sati-lp .sati-phone{display:grid;grid-template-columns:132px 1fr;gap:8px}
+#sati-lp select.sati-in{padding-right:8px;background-image:linear-gradient(45deg,transparent 50%,#677866 50%),linear-gradient(135deg,#677866 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+#sati-lp .sati-pills{display:flex;flex-wrap:wrap;gap:8px}
+#sati-lp .sati-pill{border:1px solid var(--mist);background:#fff;color:var(--stone);padding:9px 14px;font-size:14.5px;line-height:1.3;min-height:42px;transition:background .15s ease,color .15s ease,border-color .15s ease}
+#sati-lp .sati-pill:hover{border-color:var(--sage);color:var(--ink)}
+#sati-lp .sati-pill[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:var(--paper)}
+#sati-lp .sati-pill .sati-fx,#sati-lp .sati-pill small{display:block;font-size:11.5px;opacity:.8;line-height:1.3}
+#sati-lp .sati-consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--stone);margin:14px 0 4px;cursor:pointer}
+#sati-lp .sati-consent input{width:18px;height:18px;min-width:18px;margin-top:1px;-webkit-appearance:checkbox;appearance:checkbox;accent-color:#677866}
+#sati-lp .sati-submit,#sati-lp .sati-next{width:100%;margin-top:10px}
+#sati-lp .sati-back{font-size:14px;color:var(--stone);text-decoration:underline;text-underline-offset:3px;margin-top:12px}
+#sati-lp .sati-micro{margin-top:12px;font-size:13px;line-height:1.5;color:var(--stone)}
+#sati-lp .sati-err{color:var(--err);font-size:13.5px;margin-top:6px}
+#sati-lp .sati-fail{border:1px solid var(--err);color:var(--err);font-size:14px;padding:10px 12px;margin-top:12px}
+#sati-lp .sati-hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+#sati-lp .sati-success{padding:48px 8px;text-align:center}
+#sati-lp .sati-success h2{font-size:32px;margin-bottom:14px}
+#sati-lp .sati-success p{font-size:16px;line-height:1.6;color:var(--stone)}
+#sati-lp .sati-success .sati-ref{margin-top:16px;font-size:13px;color:var(--sage)}
+/* proof */
+#sati-lp .sati-proof{background:var(--linen);padding:22px 56px}
+#sati-lp .sati-proof ul{display:flex;flex-wrap:wrap;gap:8px 44px;justify-content:space-between}
+#sati-lp .sati-proof li{font-size:15px;color:var(--stone)}
+#sati-lp .sati-proof b{font-weight:500;color:var(--ink)}
+/* ledger */
+#sati-lp .sati-ledger-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+#sati-lp .sati-ledger{margin-top:56px;border-top:2px solid var(--ink)}
+#sati-lp .sati-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.3fr) auto;gap:12px 32px;align-items:baseline;padding:26px 0;border-bottom:1px solid rgba(43,43,43,.25)}
+#sati-lp .sati-row h3{font-family:'Freight Disp','Cormorant Garamond',Georgia,serif;font-weight:400;font-size:36px;line-height:1.1}
+#sati-lp .sati-row .sati-c{font-size:16px;color:var(--stone)}
+#sati-lp .sati-row .sati-left b{font-weight:500;color:var(--ink)}
+#sati-lp .sati-row .sati-price{font-family:'Freight Disp','Cormorant Garamond',Georgia,serif;font-size:30px;line-height:1.1;white-space:nowrap}
+#sati-lp .sati-row .sati-price small{font-family:'Inter Tight',Arial,sans-serif;font-size:14px;color:var(--stone);margin-right:6px}
+#sati-lp .sati-row-cta{font-weight:500;font-size:16px;color:var(--sage);text-decoration:underline;text-underline-offset:4px;white-space:nowrap;padding:8px 0}
+#sati-lp .sati-row-cta:hover{color:var(--ink)}
+#sati-lp .sati-ledger-foot{margin-top:20px;font-size:14.5px;color:var(--stone);max-width:80ch}
+/* own */
+#sati-lp .sati-own{background:var(--sage);color:var(--paper)}
+#sati-lp .sati-own-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px 88px;align-items:start}
+#sati-lp .sati-big{font-family:'Freight Disp','Cormorant Garamond',Georgia,serif;font-size:clamp(96px,12vw,176px);line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+#sati-lp .sati-big-cap{margin-top:20px;font-size:19px;line-height:1.5;max-width:30ch}
+#sati-lp .sati-big-eg{margin-top:14px;font-size:15px;color:rgba(251,249,247,.8);max-width:40ch}
+#sati-lp .sati-terms li{padding:22px 0;border-top:1px solid rgba(251,249,247,.35)}
+#sati-lp .sati-terms li:last-child{border-bottom:1px solid rgba(251,249,247,.35)}
+#sati-lp .sati-terms h3{font-family:'Freight Disp','Cormorant Garamond',Georgia,serif;font-weight:400;font-size:27px;line-height:1.2}
+#sati-lp .sati-terms p{margin-top:6px;font-size:16px;color:rgba(251,249,247,.86);max-width:52ch}
+#sati-lp .sati-own .sati-btn{margin-top:36px}
+/* split (image + text) */
+#sati-lp .sati-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px 72px;align-items:center}
+#sati-lp .sati-split.sati-flip > :first-child{order:2}
+#sati-lp .sati-split img{width:100%;aspect-ratio:4/3;object-fit:cover}
+#sati-lp .sati-points{margin-top:28px}
+#sati-lp .sati-points li{padding:15px 0;border-top:1px solid rgba(43,43,43,.2);font-size:16.5px;color:var(--stone)}
+#sati-lp .sati-points li b{font-weight:500;color:var(--ink)}
+#sati-lp .sati-ondark .sati-points li{border-top-color:rgba(251,249,247,.3);color:rgba(251,249,247,.86)}
+#sati-lp .sati-ondark .sati-points li b{color:var(--paper)}
+#sati-lp .sati-split .sati-link{display:inline-block;margin-top:26px}
+/* gallery */
+#sati-lp .sati-gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:56px;padding-bottom:14px;scrollbar-width:thin}
+#sati-lp .sati-gal figure{flex:0 0 min(62vw,620px);scroll-snap-align:start}
+#sati-lp .sati-gal img{width:100%;aspect-ratio:3/2;object-fit:cover}
+#sati-lp .sati-gal figcaption{margin-top:10px;font-size:14.5px;color:var(--stone)}
+/* video */
+#sati-lp .sati-films{background:var(--ink);color:var(--paper)}
+#sati-lp .sati-film-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-top:52px}
+#sati-lp .sati-film-side{display:grid;gap:18px}
+#sati-lp .sati-film-grid > .sati-yt{aspect-ratio:auto;height:100%;min-height:320px}
+#sati-lp .sati-yt{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#111 center/cover no-repeat;overflow:hidden;text-align:left}
+#sati-lp .sati-yt::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,20,20,.8) 0%,rgba(20,20,20,.05) 60%)}
+#sati-lp .sati-yt .sati-play{position:absolute;left:22px;bottom:20px;right:22px;display:flex;align-items:center;gap:14px;color:var(--paper)}
+#sati-lp .sati-yt .sati-play i{flex:0 0 46px;height:46px;border-radius:50%;background:var(--paper);position:relative}
+#sati-lp .sati-yt .sati-play i::after{content:"";position:absolute;left:19px;top:15px;border-left:13px solid var(--ink);border-top:8px solid transparent;border-bottom:8px solid transparent}
+#sati-lp .sati-yt .sati-play span{font-size:17px;font-weight:500;line-height:1.3}
+#sati-lp .sati-yt .sati-play small{display:block;font-size:13.5px;font-weight:300;opacity:.85}
+#sati-lp .sati-yt:hover .sati-play i{background:var(--sand)}
+#sati-lp .sati-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+/* estate */
+#sati-lp .sati-estate{background:var(--sand)}
+#sati-lp .sati-amen{display:grid;grid-template-columns:repeat(3,1fr);gap:0 56px;margin-top:48px}
+#sati-lp .sati-amen li{padding:18px 0;border-top:1px solid rgba(43,43,43,.25);font-size:16.5px;color:var(--stone)}
+#sati-lp .sati-amen li b{display:block;font-weight:500;color:var(--ink)}
+/* location */
+#sati-lp .sati-loc{position:relative;background:var(--ink);color:var(--paper);overflow:hidden}
+#sati-lp .sati-loc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#sati-lp .sati-loc-ov{position:absolute;inset:0;background:rgba(30,32,30,.72)}
+#sati-lp .sati-loc .sati-wrap{position:relative}
+#sati-lp .sati-dist{display:grid;grid-template-columns:repeat(4,1fr);gap:0 48px;margin-top:52px}
+#sati-lp .sati-dist li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid rgba(251,249,247,.3);font-size:16px}
+#sati-lp .sati-dist b{font-family:'Freight Disp','Cormorant Garamond',Georgia,serif;font-weight:400;font-size:25px;white-space:nowrap}
+/* team */
+#sati-lp .sati-team{display:grid;grid-template-columns:320px minmax(0,1fr);gap:48px 72px;align-items:start}
+#sati-lp .sati-team img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+#sati-lp .sati-team-list li{padding:22px 0;border-top:1px solid rgba(43,43,43,.2)}
+#sati-lp .sati-team-list li:last-child{border-bottom:1px solid rgba(43,43,43,.2)}
+#sati-lp .sati-team-list h3{font-family:'Freight Disp','Cormorant Garamond',Georgia,serif;font-weight:400;font-size:28px;line-height:1.2}
+#sati-lp .sati-team-list p{margin-top:6px;color:var(--stone);max-width:62ch}
+/* steps */
+#sati-lp .sati-buy{background:var(--linen)}
+#sati-lp .sati-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:52px;counter-reset:s}
+#sati-lp .sati-steps li{border-top:2px solid var(--sage);padding-top:20px;counter-increment:s}
+#sati-lp .sati-steps li::before{content:counter(s);font-family:'Freight Disp','Cormorant Garamond',Georgia,serif;font-size:40px;line-height:1;color:var(--sage)}
+#sati-lp .sati-steps h3{margin:12px 0 8px;font-size:18px}
+#sati-lp .sati-steps p{font-size:15.5px;color:var(--stone)}
+/* faq */
+#sati-lp .sati-faq-grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:40px 72px}
+#sati-lp .sati-faq-list details{border-bottom:1px solid rgba(43,43,43,.2)}
+#sati-lp .sati-faq-list details:first-child{border-top:1px solid rgba(43,43,43,.2)}
+#sati-lp .sati-faq-list summary{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:22px 0;cursor:pointer;list-style:none;font-family:'Freight Disp','Cormorant Garamond',Georgia,serif;font-size:25px;line-height:1.25}
+#sati-lp .sati-faq-list summary::-webkit-details-marker{display:none}
+#sati-lp .sati-faq-list summary::after{content:"+";color:var(--sage);font-family:'Inter Tight',Arial,sans-serif;font-size:24px;font-weight:300;transition:transform .2s ease}
+#sati-lp .sati-faq-list details[open] summary::after{transform:rotate(45deg)}
+#sati-lp .sati-faq-list details p{padding:0 40px 24px 0;font-size:16.5px;line-height:1.6;color:var(--stone);max-width:66ch}
+#sati-lp .sati-faq-list details p b{font-weight:500;color:var(--ink)}
+/* band + footer */
+#sati-lp .sati-band{position:relative;background:var(--ink);color:var(--paper);overflow:hidden}
+#sati-lp .sati-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+#sati-lp .sati-band .sati-wrap{position:relative;max-width:820px;text-align:left;margin-left:max(0px,calc((100% - 1240px)/2))}
+#sati-lp .sati-band h2{font-size:clamp(34px,4vw,56px);line-height:1.1;text-wrap:balance}
+#sati-lp .sati-band .sati-btn{margin-top:32px}
+#sati-lp .sati-foot{background:var(--ink);color:var(--linen);padding:48px 56px 40px;border-top:1px solid rgba(251,249,247,.15)}
+#sati-lp .sati-foot .sati-wrap{display:flex;flex-direction:column;gap:16px}
+#sati-lp .sati-foot img{height:24px;width:auto;align-self:flex-start}
+#sati-lp .sati-foot p{font-size:13.5px;color:rgba(241,237,232,.7);max-width:90ch}
+#sati-lp .sati-foot a{color:var(--mist)}
+/* sticky */
+#sati-lp .sati-sticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--ink);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;transform:translateY(110%);transition:transform .3s ease}
+#sati-lp .sati-sticky .sati-btn{width:100%;max-width:480px}
+#sati-lp.sati-scrolled .sati-sticky{transform:translateY(0)}
+#sati-lp.sati-done .sati-sticky{display:none}
+@media (min-width:901px){
+  #sati-lp .sati-sticky{left:auto;right:28px;bottom:28px;background:none;padding:0}
+  #sati-lp .sati-sticky .sati-btn{width:auto;box-shadow:0 0 0 1px rgba(251,249,247,.5)}
+}
+@media (prefers-reduced-motion:reduce){#sati-lp *{transition:none!important}}
+@media (max-width:1100px){
+  #sati-lp .sati-row{grid-template-columns:1fr 1fr;gap:6px 24px}
+  #sati-lp .sati-row h3{grid-column:1/-1}
+  #sati-lp .sati-row .sati-price{grid-column:1/-1;margin-top:6px}
+  #sati-lp .sati-row-cta{grid-column:1/-1;justify-self:start}
+  #sati-lp .sati-dist{grid-template-columns:repeat(2,1fr)}
+  #sati-lp .sati-steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  #sati-lp{font-size:16.5px}
+  #sati-lp .sati-sec{padding:68px 20px}
+  #sati-lp .sati-hero{display:block;min-height:0;padding:0;position:static;overflow:visible}
+  #sati-lp .sati-hero-canvas{position:relative;overflow:hidden;min-height:88svh;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 20px 40px}
+  #sati-lp .sati-hero-ov{background:linear-gradient(0deg,rgba(30,32,30,.88) 0%,rgba(30,32,30,.45) 70%,rgba(30,32,30,.35) 100%)}
+  #sati-lp .sati-logo{margin-bottom:auto;height:28px}
+  #sati-lp .sati-hero-copy{display:flex;flex-direction:column;min-height:calc(88svh - 68px)}
+  #sati-lp .sati-hero-copy h1{font-size:40px;margin-top:48px}
+  #sati-lp .sati-hero-copy .sati-sub{font-size:17px}
+  #sati-lp .sati-facts div{padding:12px 16px 0 0;margin-right:16px}
+  #sati-lp .sati-facts dd{font-size:23px}
+  #sati-lp .sati-facts dt{font-size:12.5px}
+  #sati-lp .sati-hero-copy .sati-btn{display:inline-flex;width:100%;margin-top:28px}
+  #sati-lp .sati-hero-formcol{background:var(--linen);padding:20px 16px 36px}
+  #sati-lp .sati-form-card{max-width:520px;margin:0 auto;padding:24px 20px}
+  #sati-lp .sati-proof{padding:20px}
+  #sati-lp .sati-proof ul{flex-direction:column}
+  #sati-lp .sati-ledger-head,#sati-lp .sati-own-grid,#sati-lp .sati-split,#sati-lp .sati-team,#sati-lp .sati-faq-grid,#sati-lp .sati-film-grid{grid-template-columns:1fr}
+  #sati-lp .sati-split.sati-flip > :first-child{order:0}
+  #sati-lp .sati-row h3{font-size:31px}
+  #sati-lp .sati-amen{grid-template-columns:1fr}
+  #sati-lp .sati-dist,#sati-lp .sati-steps{grid-template-columns:1fr}
+  #sati-lp .sati-steps{gap:28px}
+  #sati-lp .sati-gal figure{flex-basis:84vw}
+  #sati-lp .sati-team img{max-width:260px}
+  #sati-lp .sati-faq-list summary{font-size:22px}
+  #sati-lp .sati-band .sati-btn{width:100%}
+  #sati-lp .sati-foot{padding:40px 20px 96px}
+}
+</style>
+
+<section class="sati-hero sati-ondark">
+<div class="sati-hero-canvas">
+<div class="sati-hero-bg">
+<video class="sati-hero-video" data-mp4="https://pub-d1843d724c40433599aa0d186d661a4b.r2.dev/Sudara/sudara_hero.mp4" data-webm="" data-poster="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/042f45d6-1b5b-4327-a0c3-8e9de7e42183/7-Pool_aerial-45-HD_r.jpg?format=1920w" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+<div class="sati-slide" data-webp="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/042f45d6-1b5b-4327-a0c3-8e9de7e42183/7-Pool_aerial-45-HD_r.jpg?format=1920w" data-jpg="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/042f45d6-1b5b-4327-a0c3-8e9de7e42183/7-Pool_aerial-45-HD_r.jpg?format=1920w"></div>
+<div class="sati-slide" data-webp="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/c71f5179-6fd5-4f3e-aa33-26a933314afe/14-ClubHouse-HD_r.jpg?format=1920w" data-jpg="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/c71f5179-6fd5-4f3e-aa33-26a933314afe/14-ClubHouse-HD_r.jpg?format=1920w"></div>
+<div class="sati-slide" data-webp="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/f3f3a5c2-159c-4dac-91e0-3df618eed981/15-view+Balcony.jpg?format=1920w" data-jpg="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/f3f3a5c2-159c-4dac-91e0-3df618eed981/15-view+Balcony.jpg?format=1920w"></div>
+<div class="sati-hero-ov"></div>
+</div>
+<div class="sati-hero-copy">
+<img class="sati-logo" src="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/909969a9-19e4-4d2b-8951-46211da00eec/Beige%402x.png" alt="Sudara Residences Phuket">
+<h1>Bangtao's low-density residence, 500 metres from the beach</h1>
+<p class="sati-sub">One to three bedroom leasehold residences, built by Dr. Allan Zeman's group and managed by the Andara team. Rental management is optional.</p>
+<dl class="sati-facts">
+<div><dt>Leasehold from</dt><dd>THB 12.14M</dd></div>
+<div><dt>Residences left</dt><dd>32 of 217</dd></div>
+<div><dt>Handover</dt><dd>Q3 2027</dd></div>
+</dl>
+<button type="button" class="sati-btn sati-btn--light" data-scroll data-pos="hero">Get the price list</button>
+</div>
+</div>
+<div class="sati-hero-formcol"><div class="sati-form-card" id="sati-form-anchor">
+<form id="sati-form" novalidate>
+<h2>Get the price list</h2>
+<p class="sati-form-note">Prices, payment plan and rental projection, sent by email.</p>
+<div class="sati-progress" aria-hidden="true"><span class="sati-cur"></span><span id="sati-prog2"></span></div>
+<div id="sati-step1">
+<div class="sati-field"><span class="sati-lab" id="sati-l-purpose">What would you use it for?</span><div class="sati-pills" data-group="purpose" role="group" aria-labelledby="sati-l-purpose"><button type="button" class="sati-pill" data-value="Living Here" aria-pressed="false">Living there</button><button type="button" class="sati-pill" data-value="Holiday Home" aria-pressed="false">Holiday home</button><button type="button" class="sati-pill" data-value="Investment" aria-pressed="true">Investment</button><button type="button" class="sati-pill" data-value="Both" aria-pressed="false">Holiday and investment</button></div></div>
+<div class="sati-field"><span class="sati-lab" id="sati-l-bedrooms">Bedrooms</span><div class="sati-pills" data-group="bedrooms" role="group" aria-labelledby="sati-l-bedrooms"><button type="button" class="sati-pill" data-value="1" aria-pressed="false">1 <small>from 12.14M</small></button><button type="button" class="sati-pill" data-value="2" aria-pressed="false">2 <small>from 18.54M</small></button><button type="button" class="sati-pill" data-value="3" aria-pressed="false">3 <small>from 24.46M</small></button><button type="button" class="sati-pill" data-value="Not sure" aria-pressed="false">Not sure</button></div></div>
+<div class="sati-field"><span class="sati-lab" id="sati-l-budget">Budget</span><div class="sati-pills" data-group="budget" role="group" aria-labelledby="sati-l-budget"><button type="button" class="sati-pill" data-value="10-15M THB" data-thb="10-15" aria-pressed="false">10-15M THB</button><button type="button" class="sati-pill" data-value="15-20M THB" data-thb="15-20" aria-pressed="false">15-20M THB</button><button type="button" class="sati-pill" data-value="Over 20M THB" data-thb="20+" aria-pressed="false">Over 20M THB</button><button type="button" class="sati-pill" data-value="Prefer not to say" aria-pressed="false">Prefer not to say</button></div></div>
+<div class="sati-field"><span class="sati-lab" id="sati-l-timeline">When are you looking to buy?</span><div class="sati-pills" data-group="timeline" role="group" aria-labelledby="sati-l-timeline"><button type="button" class="sati-pill" data-value="Within 3 months" aria-pressed="false">Within 3 months</button><button type="button" class="sati-pill" data-value="3 to 12 months" aria-pressed="false">3 to 12 months</button><button type="button" class="sati-pill" data-value="Just researching" aria-pressed="false">Just researching</button></div></div>
+<button type="button" class="sati-btn sati-next" id="sati-next">Continue</button>
+<p class="sati-micro">Step 1 of 2. Next: where to send it.</p>
+</div>
+<div id="sati-step2" hidden>
+<div class="sati-field"><label class="sati-lab" for="sati-f-name">Full name</label><input class="sati-in" id="sati-f-name" name="name" type="text" autocomplete="name" required></div>
+<div class="sati-field"><label class="sati-lab" for="sati-f-email">Email</label><input class="sati-in" id="sati-f-email" name="email" type="email" autocomplete="email" required></div>
+<div class="sati-field"><label class="sati-lab" for="sati-f-phone">Phone</label><div class="sati-phone"><select class="sati-in" id="sati-f-code" aria-label="Country code"></select><input class="sati-in" id="sati-f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required></div></div>
+<div class="sati-hp" aria-hidden="true"><label aria-hidden="true">Leave this field empty<input type="text" name="sati_hp_9x" tabindex="-1" autocomplete="one-time-code" data-lpignore="true" data-1p-ignore="true"></label></div>
+<label class="sati-consent"><input type="checkbox" id="sati-f-consent" required><span>I agree to be contacted about Sudara Phuket.</span></label>
+<button type="submit" class="sati-btn sati-submit"><span>Send me the price list</span></button>
+<p class="sati-micro">Your details are used only to answer this enquiry. <button type="button" class="sati-back" id="sati-back">Back to step 1</button></p>
+</div>
+</form>
+</div></div>
+</section>
+
+<section class="sati-proof"><div class="sati-wrap"><ul>
+<li><b>Best Residential Complex</b>, Nestopa Thailand 2025</li>
+<li><b>Best Luxury Condo Development (Phuket)</b>, PropertyGuru Thailand 2024</li>
+<li><b>Gold Award, Architecture</b>, A&amp;D Awards 2024</li>
+<li>Led by <b>Dr. Allan Zeman</b>, Lan Kwai Fong Group</li>
+</ul></div></section>
+
+<section class="sati-sec" id="sati-avail"><div class="sati-wrap">
+<div class="sati-ledger-head">
+<h2 class="sati-h2">32 residences are left. These are their starting prices.</h2>
+<p class="sati-lede">Phase 1 has 217 residences and 185 are sold. Tell us the size you want and we send the price and floor plan of each one still available.</p>
+</div>
+<div class="sati-ledger"><div class="sati-row"><h3>One bedroom</h3><div class="sati-c">52 to 78 sqm</div><div class="sati-c sati-left"><b>11</b> left</div><div class="sati-price"><small>from</small>THB 12.14M</div><button type="button" class="sati-row-cta" data-unit="One bedroom" data-beds="1">Send me the prices</button></div><div class="sati-row"><h3>Two bedrooms</h3><div class="sati-c">80 to 117 sqm</div><div class="sati-c sati-left"><b>13</b> left</div><div class="sati-price"><small>from</small>THB 18.54M</div><button type="button" class="sati-row-cta" data-unit="Two bedrooms" data-beds="2">Send me the prices</button></div><div class="sati-row"><h3>Three bedrooms</h3><div class="sati-c">110 sqm</div><div class="sati-c sati-left"><b>8</b> left</div><div class="sati-price"><small>from</small>THB 24.46M</div><button type="button" class="sati-row-cta" data-unit="Three bedrooms" data-beds="3">Send me the prices</button></div></div>
+<p class="sati-ledger-foot">Leasehold prices from Sudara's live price list on 8 December 2026. Residences with a private garden start at THB 17.89M and with a plunge pool at THB 21.47M. Prices and availability change as residences sell.</p>
+</div></section>
+
+<section class="sati-sec sati-own sati-ondark" id="sati-own"><div class="sati-wrap"><div class="sati-own-grid">
+<div>
+<h2 class="sati-h2">How you own it</h2>
+<div class="sati-big" style="margin-top:36px">13%</div>
+<p class="sati-big-cap">below the freehold price of the same residence.</p>
+<p class="sati-big-eg">A one-bedroom listed at THB 14.02M freehold is THB 12.14M leasehold. The foreign freehold allocation in Phase 1 is fully taken, so the remaining residences are sold leasehold.</p>
+<button type="button" class="sati-btn sati-btn--light" data-scroll data-pos="ownership">Get the price list</button>
+</div>
+<ul class="sati-terms">
+<li><h3>30 years, renewable for 30 more</h3><p>A registered lease, set out in an agreement your own lawyer reviews before you sign.</p></li>
+<li><h3>Registered at the Land Office</h3><p>The lease is registered in your name, so your rights are recognised by the Thai authorities.</p></li>
+<li><h3>Yours to sell or transfer</h3><p>You can sell or pass on the lease, with a 1.1% transfer fee.</p></li>
+<li><h3>1.1% to register</h3><p>Lease registration and stamp duty come to 1.1% of the price, paid once at registration.</p></li>
+</ul>
+</div></div></section>
+
+<section class="sati-sec sati-estate" id="sati-income"><div class="sati-wrap"><div class="sati-split sati-flip">
+<img src="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/d7ddf691-2196-418f-8fee-b21e4ffc9d57/9-Cabana_Pool_Clubhouse-HD.jpg?format=1500w" alt="Pool and clubhouse at Sudara" loading="lazy" decoding="async">
+<div>
+<h2 class="sati-h2">Managed by the people who run Andara</h2>
+<p class="sati-lede">The Andara team, operators of Andara Resort and Villas, look after the estate and your residence. Renting it out is optional.</p>
+<ul class="sati-points">
+<li><b>15% fee on rental income.</b> Sudara Rentals, run by Andara, keeps 15% and pays owners every six months.</li>
+<li><b>Stay when you like.</b> Use your residence yourself with about 30 days' notice.</li>
+<li><b>One team for decades.</b> The developer manages the estate after handover instead of passing it to a third party.</li>
+<li><b>No promise of a yield.</b> Rental income is not guaranteed. Ask for the rental projection and judge the numbers yourself.</li>
+</ul>
+<button type="button" class="sati-link" data-scroll data-pos="income">Request the rental projection</button>
+</div></div></div></section><section class="sati-sec" id="sati-inside"><div class="sati-wrap">
+<h2 class="sati-h2">Built to live in for months, not nights</h2>
+<p class="sati-lede">Most new condominiums in Phuket are sized like hotel rooms. A Sudara one-bedroom starts at 52 sqm and a two-bedroom at 80.</p>
+<div class="sati-gal" tabindex="0" aria-label="Photos of a two-bedroom residence">
+<figure><img src="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/4b3c63d5-37a6-4325-871b-0d028ecc58e7/1.+Living+Room.jpg?format=1500w" alt="Living and dining room opening to a garden terrace" loading="lazy" decoding="async"><figcaption>Living room, two-bedroom residence</figcaption></figure>
+<figure><img src="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/b22ac903-676c-458a-a06a-39015a9d8850/3a.+Master+Bedroom.jpg?format=1500w" alt="Master bedroom with full-height glass doors" loading="lazy" decoding="async"><figcaption>Master bedroom</figcaption></figure>
+<figure><img src="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/ad780a82-df4b-449e-ab58-a187cbc16967/2.+Kitchen+Detail.jpg?format=1500w" alt="Kitchen with stone worktop" loading="lazy" decoding="async"><figcaption>Kitchen</figcaption></figure>
+<figure><img src="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/e5fe628a-1138-4bc7-a6aa-2f7b2281ada3/5.+Terrace.jpg?format=1500w" alt="Covered terrace with dining table" loading="lazy" decoding="async"><figcaption>Terrace</figcaption></figure>
+<figure><img src="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/f1b9e273-aad1-43a4-bb06-60ec1c63750a/6.+Twin+Bedroom.jpg?format=1500w" alt="Second bedroom with twin beds" loading="lazy" decoding="async"><figcaption>Second bedroom</figcaption></figure>
+<figure><img src="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/f0a11c8c-e473-4d0f-9303-21a5926a8028/4.+Master+Bedroom+Bathroom.jpg?format=1500w" alt="Master bathroom" loading="lazy" decoding="async"><figcaption>Master bathroom</figcaption></figure>
+</div>
+<ul class="sati-amen">
+<li><b>2.75 m ceilings</b>Full-height glass on the garden or pool side.</li>
+<li><b>Quiet by construction</b>Each residence is its own concrete shell, with an air gap to the next.</li>
+<li><b>Storage for a long stay</b>Wardrobes on both sides and overhead space for suitcases.</li>
+<li><b>Air conditioning built in</b>No units on the walls.</li>
+<li><b>Private garden or plunge pool</b>On selected ground-floor residences.</li>
+<li><b>Furnished if you want it</b>The furniture and houseware packages make it ready to move into.</li>
+</ul>
+</div></section>
+
+<section class="sati-sec sati-films sati-ondark" id="sati-films"><div class="sati-wrap">
+<h2 class="sati-h2">See it before you ask for anything</h2>
+<div class="sati-film-grid">
+<button type="button" class="sati-yt" data-yt="v0aJBnKVSSY" data-title="Walk through a two-bedroom residence" style="background-image:url(https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/d7eabc6e-2d82-4b5e-94ef-17ada7598b10/1a.+Living+Room.jpg?format=1500w)"><span class="sati-play"><i></i><span>Walk through a two-bedroom residence<small>Filmed in the show residence at the sales gallery</small></span></span></button>
+<div class="sati-film-side">
+<button type="button" class="sati-yt" data-yt="0jKCPPTyNUw" data-title="Fly through the estate" style="background-image:url(https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/042f45d6-1b5b-4327-a0c3-8e9de7e42183/7-Pool_aerial-45-HD_r.jpg?format=1000w)"><span class="sati-play"><i></i><span>Fly through the estate<small>Pool, pavilion and gardens</small></span></span></button>
+<button type="button" class="sati-yt" data-yt="Pk6ooVaY4d0" data-title="Dr. Allan Zeman on Sudara" style="background-image:url(https://i.ytimg.com/vi/Pk6ooVaY4d0/hqdefault.jpg)"><span class="sati-play"><i></i><span>Dr. Allan Zeman on Sudara<small>The developer in his own words</small></span></span></button>
+</div>
+</div>
+</div></section>
+
+<section class="sati-sec sati-estate" id="sati-estate"><div class="sati-wrap"><div class="sati-split">
+<img src="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/1c8f7cdb-a8c3-4419-817c-42a6f3c2e66f/8-Pool_Seating_on_water_view-HD.jpg?format=1500w" alt="The main pool with in-water seating" loading="lazy" decoding="async">
+<div>
+<h2 class="sati-h2">217 residences, and 40% of the land left as garden</h2>
+<p class="sati-lede">Fewer, larger homes around a 50 metre saltwater pool, with every car parked underground.</p>
+<ul class="sati-points">
+<li><b>The Pavilion.</b> Cafe, fitness centre, yoga terrace and co-working space.</li>
+<li><b>For families.</b> Kids club, pool lounges and car-free paths.</li>
+<li><b>Two rooftop gardens.</b> Both face west for the sunset.</li>
+<li><b>Lower running costs.</b> Solar panels power the common areas and rainwater irrigates the gardens.</li>
+<li><b>Concierge.</b> The Andara team on call for owners and their guests.</li>
+</ul>
+</div></div></div></section>
+
+<section class="sati-sec sati-loc sati-ondark" id="sati-loc">
+<img class="sati-loc-img" src="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/1764541833771-0OWPLSVWGT7OTAA11HSJ/01+Sudara+Aerial.png?format=1920w" alt="" loading="lazy" decoding="async"><div class="sati-loc-ov"></div>
+<div class="sati-wrap">
+<h2 class="sati-h2">In the middle of Bangtao</h2>
+<p class="sati-lede">Walk to the beach. Everything else is a short drive.</p>
+<ul class="sati-dist">
+<li>Bangtao Beach<b>500 m</b></li>
+<li>Beach clubs<b>4 min</b></li>
+<li>Bangkok Hospital clinic<b>5 min</b></li>
+<li>Boat Avenue and Porto de Phuket<b>6 min</b></li>
+<li>Laguna Golf Club<b>7 min</b></li>
+<li>Blue Tree water park<b>10 min</b></li>
+<li>HeadStart International School<b>14 min</b></li>
+<li>Phuket International Airport<b>30 min</b></li>
+</ul>
+</div></section>
+
+<section class="sati-sec" id="sati-team"><div class="sati-wrap"><div class="sati-team">
+<img src="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/256e5a2e-91eb-4455-8040-e514ccd816b9/dr-allan-zeman.webp?format=750w" alt="Dr. Allan Zeman" loading="lazy" decoding="async">
+<div>
+<h2 class="sati-h2">Who is behind it</h2>
+<ul class="sati-team-list" style="margin-top:36px">
+<li><h3>Dr. Allan Zeman, developer</h3><p>Founder of Lan Kwai Fong in Hong Kong and chairman of the Lan Kwai Fong Group. He built Andara Resort and Villas in Phuket twenty years ago.</p></li>
+<li><h3>Paradise Group, architect</h3><p>The design practice behind Andara Resort and Villas.</p></li>
+<li><h3>Andara, management</h3><p>The hospitality team that runs Andara Resort and Villas manages the estate, the concierge and the optional rental programme.</p></li>
+</ul>
+</div>
+</div></div></section>
+
+<section class="sati-sec sati-estate" id="sati-build"><div class="sati-wrap"><div class="sati-split">
+<button type="button" class="sati-yt" data-yt="1d20QnnzwaI" data-title="Construction update" style="background-image:url(https://i.ytimg.com/vi/1d20QnnzwaI/hqdefault.jpg)"><span class="sati-play"><i></i><span>Construction update<small>Filmed on site</small></span></span></button>
+<div>
+<h2 class="sati-h2">Handover is expected in Q3 2027</h2>
+<p class="sati-lede">Main construction is expected to complete in Q1 2027.</p>
+<ul class="sati-points">
+<li><b>November 2026.</b> The Pavilion is being enclosed, Block A is receiving its final exterior coat and landscaping has begun.</li>
+<li><b>Block A first.</b> Several residences are expected to be substantially complete by the end of 2026.</li>
+<li><b>Warranty.</b> Five years structural and two years non-structural.</li>
+</ul>
+</div></div></div></section>
+
+<section class="sati-sec sati-buy" id="sati-buy"><div class="sati-wrap">
+<h2 class="sati-h2">Buying from overseas, step by step</h2>
+<p class="sati-lede">You do not need to be in Phuket. Most of it happens by video call and DocuSign.</p>
+<ol class="sati-steps">
+<li><h3>See it on a video call</h3><p>An advisor walks you through the residence you are considering, live.</p></li>
+<li><h3>Reserve with THB 200,000</h3><p>The fee secures the residence and is credited to your price. You sign the reservation by DocuSign.</p></li>
+<li><h3>Sign and pay 35%</h3><p>Sudara's lawyer sends the full agreement for your own lawyer to review before you sign.</p></li>
+<li><h3>Pay the rest as it is built</h3><p>45% falls due only at construction completion and handover. Your lease is registered about 90 days after full payment.</p></li>
+</ol>
+</div></section>
+
+<section class="sati-sec" id="sati-faq"><div class="sati-wrap"><div class="sati-faq-grid">
+<div><h2 class="sati-h2">Questions buyers ask first</h2><p class="sati-lede">Fees, taxes and dates as at November 2026. Your agreements set the final terms.</p></div>
+<div class="sati-faq-list">
+<details open><summary>Why leasehold?</summary><p>Because it costs less and is simpler for an overseas buyer. The leasehold price is 13% below the freehold price of the same residence, it is registered in your own name with no foreign quota to wait for, registration costs 1.1%, and you can sell or transfer it. You get the same residence, the same management and the same rental programme.</p></details>
+<details><summary>What exactly do I own?</summary><p><b>A registered lease of 30 years, renewable for 30 more.</b> It is registered at the Land Office, so your rights are recognised by the Thai authorities. Registration follows about 90 days after full payment.</p></details>
+<details><summary>What do I pay on top of the price?</summary><p><b>Lease registration and stamp duty of 1.1%</b>, once. A sinking fund of THB 700 per sqm, once. A common area fee of THB 95 per sqm a month, billed yearly, which follows actual running costs and may change.</p></details>
+<details><summary>Can it earn income while I am away?</summary><p><b>Optionally, through Sudara Rentals. Income is not guaranteed.</b> Sudara Rentals, run by Andara, keeps a 15% fee on rental income and pays out every six months. To join you need the furniture and houseware packages. Non-resident owners pay 15% withholding tax on rental income.</p></details>
+<details><summary>What does reserving commit me to?</summary><p><b>THB 200,000, credited to your price.</b> It is non-refundable if you decide not to go ahead, unless Sudara fails due diligence.</p></details>
+<details><summary>Can I buy without visiting?</summary><p>Yes. You see the residence on a live video call, sign by DocuSign and pay by bank transfer. The sales gallery in Bangtao is open 10:00 to 18:00 daily if you do visit.</p></details>
+<details><summary>When will it be finished?</summary><p><b>Handover is expected in Q3 2027.</b> Main construction is expected to complete in Q1 2027.</p></details>
+</div>
+</div></div></section>
+
+<section class="sati-sec sati-band sati-ondark">
+<img src="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/c71f5179-6fd5-4f3e-aa33-26a933314afe/14-ClubHouse-HD_r.jpg?format=1920w" alt="" loading="lazy" decoding="async">
+<div class="sati-wrap"><h2>See the price of every residence still available</h2>
+<button type="button" class="sati-btn sati-btn--light" data-scroll data-pos="footer">Get the price list</button></div>
+</section>
+
+<footer class="sati-foot sati-ondark"><div class="sati-wrap">
+<img src="https://images.squarespace-cdn.com/content/v1/68e36d5936b33234317fff88/909969a9-19e4-4d2b-8951-46211da00eec/Beige%402x.png" alt="Sudara Residences Phuket">
+<p>Images are artist's impressions. Prices, availability, fees and dates are as stated on this page and subject to change. Rental income is not guaranteed. Your reservation agreement and definitive agreements set the final terms.</p>
+<p><a href="https://www.sudaraphuket.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> &nbsp; &copy; 2026 Sudara Phuket, Princess Villa Co., Ltd.</p>
+</div></footer>
+
+<div class="sati-sticky"><button type="button" class="sati-btn" data-scroll data-pos="sticky_bar">Get the price list</button></div>
+
+<script>
+(function(){
+var CFG={"variant":"invest","formId":"sudara_invest","endpoint":"https://sati-lead-gateway.hamza-06b.workers.dev","sitekey":"6LdczaYtAAAAALiS5m7qSigjNYcSDwBuwpu7hAol","langPhone":{"ru":"+7","fr":"+33","de":"+49","zh":"+86"},"codes":[["66","Thailand"],["7","Russia / Kazakhstan"],["33","France"],["49","Germany"],["41","Switzerland"],["32","Belgium"],["86","China"],["44","United Kingdom"],["1","United States / Canada"],["65","Singapore"],["852","Hong Kong"],["48","Poland"],["971","United Arab Emirates"],["61","Australia"],["91","India"],["93","Afghanistan"],["355","Albania"],["213","Algeria"],["376","Andorra"],["244","Angola"],["54","Argentina"],["374","Armenia"],["43","Austria"],["994","Azerbaijan"],["973","Bahrain"],["880","Bangladesh"],["375","Belarus"],["501","Belize"],["975","Bhutan"],["591","Bolivia"],["387","Bosnia and Herzegovina"],["267","Botswana"],["55","Brazil"],["673","Brunei"],["359","Bulgaria"],["855","Cambodia"],["237","Cameroon"],["238","Cabo Verde"],["56","Chile"],["57","Colombia"],["506","Costa Rica"],["225","Cote d'Ivoire"],["385","Croatia"],["53","Cuba"],["357","Cyprus"],["420","Czechia"],["243","DR Congo"],["45","Denmark"],["593","Ecuador"],["20","Egypt"],["503","El Salvador"],["372","Estonia"],["251","Ethiopia"],["679","Fiji"],["358","Finland"],["241","Gabon"],["220","Gambia"],["995","Georgia"],["233","Ghana"],["30","Greece"],["502","Guatemala"],["224","Guinea"],["592","Guyana"],["509","Haiti"],["504","Honduras"],["36","Hungary"],["354","Iceland"],["62","Indonesia"],["98","Iran"],["964","Iraq"],["353","Ireland"],["972","Israel"],["39","Italy"],["81","Japan"],["962","Jordan"],["254","Kenya"],["965","Kuwait"],["996","Kyrgyzstan"],["856","Laos"],["371","Latvia"],["961","Lebanon"],["218","Libya"],["423","Liechtenstein"],["370","Lithuania"],["352","Luxembourg"],["853","Macau"],["261","Madagascar"],["265","Malawi"],["60","Malaysia"],["960","Maldives"],["223","Mali"],["356","Malta"],["222","Mauritania"],["230","Mauritius"],["52","Mexico"],["373","Moldova"],["377","Monaco"],["976","Mongolia"],["382","Montenegro"],["212","Morocco"],["258","Mozambique"],["95","Myanmar"],["264","Namibia"],["977","Nepal"],["31","Netherlands"],["64","New Zealand"],["505","Nicaragua"],["227","Niger"],["234","Nigeria"],["389","North Macedonia"],["47","Norway"],["968","Oman"],["92","Pakistan"],["970","Palestine"],["507","Panama"],["675","Papua New Guinea"],["595","Paraguay"],["51","Peru"],["63","Philippines"],["351","Portugal"],["974","Qatar"],["40","Romania"],["250","Rwanda"],["966","Saudi Arabia"],["221","Senegal"],["381","Serbia"],["248","Seychelles"],["232","Sierra Leone"],["421","Slovakia"],["386","Slovenia"],["252","Somalia"],["27","South Africa"],["82","South Korea"],["34","Spain"],["94","Sri Lanka"],["249","Sudan"],["597","Suriname"],["46","Sweden"],["963","Syria"],["886","Taiwan"],["992","Tajikistan"],["255","Tanzania"],["228","Togo"],["216","Tunisia"],["90","Turkey"],["993","Turkmenistan"],["256","Uganda"],["380","Ukraine"],["598","Uruguay"],["998","Uzbekistan"],["58","Venezuela"],["84","Vietnam"],["967","Yemen"],["260","Zambia"],["263","Zimbabwe"]]};
+var I18N={"en": {"err_name": "Please enter your full name.", "err_email": "Please enter a valid email address.", "err_phone": "Phone must be digits only, 6 to 15 characters.", "err_consent": "Please tick the consent box to continue.", "err_purpose": "Please choose one option.", "sending": "Sending...", "fail": "That did not send. Check your connection and try again.", "succ_title": "Thank you, {name}.", "succ_ref": "Reference {ref}", "submit": "Send me the price list", "succ_line": "Your price list is on its way. A Sudara advisor will contact you shortly."}};
+
+var root=document.getElementById('sati-lp');
+if(root && !root.__satiInit){root.__satiInit=1;(function(){
+'use strict';
+var V=CFG.variant,t0=Date.now(),unitClicked='',userTouchedCode=false,formStarted=false;
+window.dataLayer=window.dataLayer||[];
+function dl(o){window.dataLayer.push(o)}
+function q(s){return root.querySelector(s)}
+function qa(s){return Array.prototype.slice.call(root.querySelectorAll(s))}
+function param(n){try{return new URLSearchParams(location.search).get(n)||''}catch(e){return ''}}
+var TRACK=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','gbraid','wbraid','fbclid'];
+var store={};
+/* Squarespace strips utm_source/utm_medium/utm_campaign from the URL, so ads pass them as src/med/cmp */
+var ALIAS={utm_source:'src',utm_medium:'med',utm_campaign:'cmp'};
+TRACK.forEach(function(k){var v=param(k)||(ALIAS[k]?param(ALIAS[k]):'');try{if(v)sessionStorage.setItem('sati_'+k,v);store[k]=v||sessionStorage.getItem('sati_'+k)||''}catch(e){store[k]=v||''}});
+if(!store.utm_source&&(store.gclid||store.gbraid||store.wbraid)){store.utm_source='google';store.utm_medium='cpc'}
+var dispLang=(param('lang')||'').slice(0,2).toLowerCase();
+if(!I18N[dispLang])dispLang='en';
+var payloadLang=param('lang')||((navigator.language||'en').slice(0,2).toLowerCase());
+var L=I18N[dispLang]||I18N.en;
+function tr(k){return L[k]||I18N.en[k]||''}
+/* language swap */
+if(dispLang!=='en'){
+  root.setAttribute('lang',dispLang);
+  qa('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(L[k])el.textContent=L[k]});
+  qa('[data-i18n-html]').forEach(function(el){var k=el.getAttribute('data-i18n-html');if(L[k])el.innerHTML=L[k]});
+}
+/* country codes */
+var sel=q('#sati-f-code');
+CFG.codes.forEach(function(c){var o=document.createElement('option');o.value='+'+c[0];o.textContent='+'+c[0]+' '+c[1];sel.appendChild(o)});
+sel.value=CFG.langPhone[dispLang]||'+66';
+sel.addEventListener('change',function(){userTouchedCode=true});
+/* budget currency hint from visitor locale (approx FX, update rates as needed) */
+(function(){
+  var m=(navigator.language||'').match(/[-_]([A-Za-z]{2})\b/),region=m?m[1].toUpperCase():'';
+  if(region==='TH')return;
+  var EU={AT:1,BE:1,CY:1,DE:1,EE:1,ES:1,FI:1,FR:1,GR:1,HR:1,IE:1,IT:1,LT:1,LU:1,LV:1,MC:1,MT:1,NL:1,PT:1,SI:1,SK:1};
+  var byRegion={US:'USD',CA:'USD',GB:'GBP',CN:'CNY',HK:'HKD',AE:'AED',AU:'AUD',SG:'SGD',CH:'CHF',RU:'USD',IN:'USD'};
+  var byLang={ru:'USD',fr:'EUR',de:'EUR',zh:'CNY'};
+  var cur=region?(EU[region]?'EUR':byRegion[region]||'USD'):(byLang[dispLang]||'USD');
+  var RATES={USD:0.029,EUR:0.0265,GBP:0.0225,CNY:0.208,HKD:0.226,AED:0.106,AUD:0.0435,SGD:0.0372,CHF:0.0231};
+  var SYM={USD:'$',EUR:'\u20AC',GBP:'\u00A3',CNY:'\u00A5',HKD:'HK$',AED:'AED ',AUD:'A$',SGD:'S$',CHF:'CHF '};
+  var rate=RATES[cur];if(!rate)return;
+  function fmt(mTHB){var v=mTHB*1e6*rate;return v>=950000?(Math.round(v/5e4)*5e4/1e6).toFixed(2).replace(/0$/,'')+'M':Math.round(v/5e3)*5+'k'}
+  qa('.sati-pill[data-thb]').forEach(function(p){
+    var r=p.getAttribute('data-thb'),txt;
+    if(r.indexOf('+')>-1){txt='\u2248 '+SYM[cur]+fmt(parseFloat(r))+'+'}
+    else{var ab=r.split('-');txt='\u2248 '+SYM[cur]+fmt(parseFloat(ab[0]))+' - '+fmt(parseFloat(ab[1]))}
+    var s=document.createElement('span');s.className='sati-fx';s.textContent=txt;p.appendChild(s);
+  });
+})();
+/* pills */
+qa('.sati-pills').forEach(function(g){
+  g.addEventListener('click',function(e){
+    var b=e.target.closest('.sati-pill');if(!b)return;
+    qa('.sati-pill',g);Array.prototype.slice.call(g.querySelectorAll('.sati-pill')).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  });
+});
+function pillVal(name){var b=q('.sati-pills[data-group="'+name+'"] .sati-pill[aria-pressed="true"]');return b?b.getAttribute('data-value'):''}
+function setPill(name,val){var g=q('.sati-pills[data-group="'+name+'"]');if(!g)return;Array.prototype.slice.call(g.querySelectorAll('.sati-pill')).forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-value')===val?'true':'false')})}
+/* scroll to form */
+var formCard=q('.sati-form-card');
+function scrollForm(){
+  var y=formCard.getBoundingClientRect().top+window.pageYOffset-20;
+  window.scrollTo({top:y,behavior:'smooth'});
+  setTimeout(function(){var f=q('#sati-f-name');if(f&&f.focus)try{f.focus({preventScroll:true})}catch(e){f.focus()}},650);
+}
+/* CTA buttons */
+qa('[data-scroll]').forEach(function(b){
+  b.addEventListener('click',function(){
+    dl({event:'cta_click',cta_label:(b.textContent||'').trim(),position:b.getAttribute('data-pos')||''});
+    scrollForm();
+  });
+});
+/* unit cards */
+qa('[data-unit]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var u=b.getAttribute('data-unit'),bd=b.getAttribute('data-beds');
+    unitClicked=u;setPill('bedrooms',bd);
+    dl({event:'unit_click',unit_name:u,bedrooms:bd});
+    dl({event:'cta_click',cta_label:(b.textContent||'').trim(),position:'unit_card'});
+    scrollForm();
+  });
+});
+/* sticky bar visibility */
+var hero=q('.sati-hero');
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(en){root.classList.toggle('sati-scrolled',!en[0].isIntersecting)},{threshold:0.05}).observe(hero);
+}else{root.classList.add('sati-scrolled')}
+/* hero video (takes precedence over crossfade when a real URL is set) */
+var heroVideoOn=false;
+(function(){
+  var vd=q('.sati-hero-video');if(!vd)return;
+  var mp4=vd.getAttribute('data-mp4')||'',webm=vd.getAttribute('data-webm')||'',poster=vd.getAttribute('data-poster')||'';
+  var has=function(u){return u&&u.indexOf('{{')===-1};
+  if(!has(mp4)&&!has(webm)){vd.parentNode.removeChild(vd);return}
+  heroVideoOn=true;
+  if(has(poster))vd.poster=poster;
+  if(has(webm)){var s1=document.createElement('source');s1.src=webm;s1.type='video/webm';vd.appendChild(s1)}
+  if(has(mp4)){var s2=document.createElement('source');s2.src=mp4;s2.type='video/mp4';vd.appendChild(s2)}
+  var tag=q('.sati-slot-tag');if(tag)tag.style.display='none';
+  var p=vd.play();if(p&&p.catch)p.catch(function(){});
+  var fell=false;function fb(){if(fell)return;fell=true;heroVideoOn=false;if(vd.parentNode)vd.parentNode.removeChild(vd);if(window.__satiCrossfade)window.__satiCrossfade()}
+  vd.addEventListener('error',fb);
+  setTimeout(function(){if(vd.readyState<1)fb()},10000);
+})();
+/* hero crossfade (fallback when no video) */
+window.__satiCrossfade=function(){
+  if(heroVideoOn||window.__satiCrossfadeOn)return;window.__satiCrossfadeOn=true;
+  var slides=qa('.sati-slide'),live=[];
+  slides.forEach(function(s,i){
+    var jpg=s.getAttribute('data-jpg')||'',webp=s.getAttribute('data-webp')||'';
+    if(jpg.indexOf('{{')>-1&&webp.indexOf('{{')>-1)return;
+    var pic=document.createElement('picture');
+    if(webp.indexOf('{{')===-1){var src=document.createElement('source');src.srcset=webp;src.type='image/webp';pic.appendChild(src)}
+    var img=document.createElement('img');img.alt='';img.decoding='async';
+    if(i>0)img.loading='lazy';else img.setAttribute('fetchpriority','high');
+    if(jpg.indexOf('{{')===-1)img.src=jpg;else img.src=webp;
+    pic.appendChild(img);s.appendChild(pic);live.push(s);
+    img.addEventListener('load',function(){var tag=q('.sati-slot-tag');if(tag)tag.style.display='none';if(live[0]===s)s.classList.add('sati-on')});
+  });
+  if(live.length>1){var i=0;setInterval(function(){i=(i+1)%live.length;live.forEach(function(s,j){s.classList.toggle('sati-on',j===i)})},5000)}
+  else if(live.length===1){live[0].classList.add('sati-on')}
+};window.__satiCrossfade();
+/* recaptcha */
+var RK=CFG.sitekey,rcReady=false;
+if(RK.indexOf('{{')===-1){
+  var sc=document.createElement('script');sc.src='https://www.google.com/recaptcha/api.js?render='+RK;sc.async=true;
+  sc.onload=function(){rcReady=true};document.head.appendChild(sc);
+}
+function getToken(cb){
+  if(RK.indexOf('{{')>-1||!window.grecaptcha){cb('');return}
+  var done=false,to=setTimeout(function(){if(!done){done=true;cb('')}},3500);
+  try{window.grecaptcha.ready(function(){window.grecaptcha.execute(RK,{action:'sudara_lead'}).then(function(t){if(!done){done=true;clearTimeout(to);cb(t)}},function(){if(!done){done=true;clearTimeout(to);cb('')}})})}
+  catch(e){if(!done){done=true;clearTimeout(to);cb('')}}
+}
+/* validation */
+var fName=q('#sati-f-name'),fEmail=q('#sati-f-email'),fPhone=q('#sati-f-phone'),fConsent=q('#sati-f-consent');
+function clearErr(){qa('.sati-err').forEach(function(e){e.parentNode.removeChild(e)});qa('.sati-invalid').forEach(function(e){e.classList.remove('sati-invalid')})}
+function showErr(el,msg,focusIt){
+  clearErr();
+  var d=document.createElement('div');d.className='sati-err';d.setAttribute('role','alert');d.textContent=msg;
+  var f=el.closest('.sati-field')||el.parentNode;f.appendChild(d);
+  if(el.classList)el.classList.add('sati-invalid');
+  if(focusIt&&el.focus)try{el.focus({preventScroll:false})}catch(e){}
+}
+function vName(){return fName.value.trim().length>=2}
+function vEmail(){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fEmail.value.trim())}
+function vPhone(){return /^[0-9]{6,15}$/.test(fPhone.value.trim())}
+fName.addEventListener('blur',function(){if(fName.value&&!vName())showErr(fName,tr('err_name'));else if(vName())clearErr()});
+fEmail.addEventListener('blur',function(){if(fEmail.value&&!vEmail())showErr(fEmail,tr('err_email'));else if(vEmail())clearErr()});
+fPhone.addEventListener('blur',function(){if(fPhone.value&&!vPhone())showErr(fPhone,tr('err_phone'));else if(vPhone())clearErr()});
+/* form_start */
+root.addEventListener('focusin',function(e){
+  if(formStarted)return;
+  if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')&&e.target.closest('.sati-form-card')){formStarted=true;dl({event:'form_start',variant:V})}
+});
+/* ga ids */
+function gaClientId(){var m=document.cookie.match(/(?:^|;\s*)_ga=GA\d+\.\d+\.(\d+\.\d+)/);return m?m[1]:''}
+function gclCookie(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));if(!m)return '';var p=decodeURIComponent(m[1]).split('.');return p.length>=3?p.slice(2).join('.'):''}
+function gaSessionId(){var m=document.cookie.match(/_ga_[A-Z0-9]+=GS\d+\.\d+\.(\d+)/);return m?m[1]:''}
+/* submit */
+var form=q('#sati-form'),btn=q('.sati-submit'),btnSpan=btn.querySelector('span'),sending=false;
+function setLoading(on){sending=on;btn.disabled=on;btnSpan.textContent=on?tr('sending'):tr('submit')}
+function renderSuccess(ref){
+  root.classList.add('sati-done');
+  var first=(fName.value.trim().split(/\s+/)[0])||'';
+  var wrap=document.createElement('div');wrap.className='sati-success';
+  var h=document.createElement('h2');h.textContent=tr('succ_title').replace('{name}',first);
+  var p=document.createElement('p');p.textContent=tr('succ_line');
+  wrap.appendChild(h);wrap.appendChild(p);
+  if(ref){var r=document.createElement('div');r.className='sati-ref';r.textContent=tr('succ_ref').replace('{ref}',ref);wrap.appendChild(r)}
+  formCard.innerHTML='';formCard.appendChild(wrap);
+  var y=formCard.getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo({top:y,behavior:'smooth'});
+}
+function showFail(){
+  var ex=q('.sati-fail');if(ex)ex.parentNode.removeChild(ex);
+  var d=document.createElement('div');d.className='sati-fail';d.setAttribute('role','alert');d.textContent=tr('fail');
+  btn.parentNode.insertBefore(d,btn.nextSibling);
+}
+function payload(token){
+  return {
+    form_id:CFG.formId,
+    name:fName.value.trim(),email:fEmail.value.trim(),phone:sel.value+fPhone.value.trim(),
+    purpose:pillVal('purpose'),bedrooms:pillVal('bedrooms'),budget:pillVal('budget'),timeline:pillVal('timeline'),
+    consent:fConsent.checked,
+    variant:V,lang:payloadLang,
+    utm_source:store.utm_source,utm_medium:store.utm_medium,utm_campaign:store.utm_campaign,utm_content:store.utm_content,utm_term:store.utm_term,
+    gclid:store.gclid||gclCookie('_gcl_aw'),gbraid:store.gbraid||gclCookie('_gcl_gb'),wbraid:store.wbraid,fbclid:store.fbclid,
+    ga_client_id:gaClientId(),ga_session_id:gaSessionId(),
+    page_url:location.href,referrer:document.referrer,
+    device:window.innerWidth<=768?'mobile':'desktop',
+    unit_clicked:unitClicked,
+    time_on_page_sec:Math.round((Date.now()-t0)/1000),
+    submitted_at:new Date().toISOString(),
+    recaptcha_token:token
+  };
+}
+function onSuccess(data,pl){
+  var ref=(data&&(data.lead_ref||data.ref||data.id))||'';
+  dl({event:'generate_lead',variant:V,purpose:pl.purpose,bedrooms:pl.bedrooms,budget:pl.budget,timeline:pl.timeline,lang:pl.lang,lead_ref:ref,value:1,currency:'THB',user_data:{email:pl.email,phone_number:pl.phone}});
+  setLoading(false);renderSuccess(ref);
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(sending)return;
+  dl({event:'form_submit_attempt',variant:V});
+  clearErr();
+  var ex=q('.sati-fail');if(ex)ex.parentNode.removeChild(ex);
+  if(!vName()){showErr(fName,tr('err_name'),true);return}
+  if(!vEmail()){showErr(fEmail,tr('err_email'),true);return}
+  if(!vPhone()){showErr(fPhone,tr('err_phone'),true);return}
+  if(!pillVal('purpose')){showErr(q('.sati-pills[data-group="purpose"]'),tr('err_purpose'));return}
+  if(!fConsent.checked){showErr(fConsent.closest('.sati-consent'),tr('err_consent'));return}
+  /* anti-spam: honeypot + min 3s dwell, reject silently */
+  var hp=q('[name="sati_hp_9x"]');
+  if((hp&&hp.value)||((Date.now()-t0)/1000)<3){setLoading(true);setTimeout(function(){setLoading(false);renderSuccess('')},900);return}
+  setLoading(true);
+  getToken(function(token){
+    var pl=payload(token);
+    if(CFG.endpoint.indexOf('{{')>-1){
+      /* endpoint placeholder not set: preview mode */
+      setTimeout(function(){onSuccess({lead_ref:'SDR-PREVIEW'},pl)},900);return;
+    }
+    fetch(CFG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pl)})
+      .then(function(r){
+        if(!r.ok)throw new Error('http '+r.status);
+        return r.json().catch(function(){return{}});
+      })
+      .then(function(data){onSuccess(data,pl)})
+      .catch(function(){setLoading(false);showFail()});
+  });
+});
+/* lp_view */
+dl({event:'lp_view',variant:V,lang:dispLang,utm_campaign:store.utm_campaign,utm_content:store.utm_content});
+})();}
+
+})();
+
+/* v4 additions: two-step form, click-to-play films */
+(function(){
+var root=document.getElementById('sati-lp');if(!root||root.__satiV4)return;root.__satiV4=1;
+window.dataLayer=window.dataLayer||[];
+var V=root.getAttribute('data-variant');
+var s1=root.querySelector('#sati-step1'),s2=root.querySelector('#sati-step2'),p2=root.querySelector('#sati-prog2');
+function go(n){
+  if(!s1||!s2)return;
+  s1.hidden=(n===2);s2.hidden=(n!==2);
+  if(p2)p2.className=(n===2)?'sati-cur':'';
+  if(n===2){var f=root.querySelector('#sati-f-name');if(f)try{f.focus({preventScroll:true})}catch(e){}}
+}
+var nx=root.querySelector('#sati-next'),bk=root.querySelector('#sati-back');
+if(nx)nx.addEventListener('click',function(){
+  function pv(g){var b=root.querySelector('.sati-pills[data-group="'+g+'"] .sati-pill[aria-pressed="true"]');return b?b.getAttribute('data-value'):''}
+  window.dataLayer.push({event:'form_step',variant:V,step:2,purpose:pv('purpose'),bedrooms:pv('bedrooms'),budget:pv('budget'),timeline:pv('timeline')});
+  go(2);
+});
+if(bk)bk.addEventListener('click',function(){go(1)});
+/* any CTA that scrolls to the form returns to step 1 only if step 2 is untouched */
+Array.prototype.slice.call(root.querySelectorAll('[data-unit]')).forEach(function(b){b.addEventListener('click',function(){
+  var n=root.querySelector('#sati-f-name');if(s2&&!s2.hidden&&n&&!n.value)go(1);
+})});
+Array.prototype.slice.call(root.querySelectorAll('.sati-yt')).forEach(function(b){b.addEventListener('click',function(){
+  var id=b.getAttribute('data-yt');if(!id||b.querySelector('iframe'))return;
+  var f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('data-title')||'Video';
+  b.appendChild(f);
+  window.dataLayer.push({event:'video_play',variant:V,video_id:id,video_title:b.getAttribute('data-title')||''});
+})});
+})();
+
+</script>
+</div>
