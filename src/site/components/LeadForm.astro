@@ -1,0 +1,128 @@
+---
+import { thbM, type Catalogue } from "../catalogue";
+
+/**
+ * The two-step enquiry form. One per page: client.js finds it by id.
+ * Field names and values match what the SATI Lead Gateway expects, so do not rename them.
+ */
+interface Props {
+	c: Catalogue;
+	title: string;
+	note: string;
+	submit: string;
+	purpose?: string;
+}
+const { c, title, note, submit, purpose = "" } = Astro.props;
+
+const purposes = [
+	["Living Here", "Living there"],
+	["Holiday Home", "Holiday home"],
+	["Investment", "Investment"],
+	["Both", "Holiday and investment"],
+];
+const budgets = [
+	["10-15M THB", "10-15"],
+	["15-20M THB", "15-20"],
+	["Over 20M THB", "20+"],
+];
+const timelines = ["Within 3 months", "3 to 12 months", "Just researching"];
+---
+
+<div class="sati-form-card" id="sati-form-anchor">
+	<form id="sati-form" novalidate>
+		<h2>{title}</h2>
+		<p class="sati-form-note">{note}</p>
+		<div class="sati-progress" aria-hidden="true"><span class="sati-cur"></span><span id="sati-prog2"></span></div>
+		<div id="sati-step1">
+			<div class="sati-field">
+				<span class="sati-lab" id="sati-l-purpose">What would you use it for?</span>
+				<div class="sati-pills" data-group="purpose" role="group" aria-labelledby="sati-l-purpose">
+					{
+						purposes.map(([value, label]) => (
+							<button type="button" class="sati-pill" data-value={value} aria-pressed={value === purpose ? "true" : "false"}>
+								{label}
+							</button>
+						))
+					}
+				</div>
+			</div>
+			<div class="sati-field">
+				<span class="sati-lab" id="sati-l-bedrooms">Bedrooms</span>
+				<div class="sati-pills" data-group="bedrooms" role="group" aria-labelledby="sati-l-bedrooms">
+					{
+						c.byBeds.map((b) => (
+							<button type="button" class="sati-pill" data-value={String(b.beds)} aria-pressed="false">
+								{b.beds} <small>from {thbM(b.from)}</small>
+							</button>
+						))
+					}
+					<button type="button" class="sati-pill" data-value="Not sure" aria-pressed="false">Not sure</button>
+				</div>
+			</div>
+			<div class="sati-field">
+				<span class="sati-lab" id="sati-l-budget">Budget</span>
+				<div class="sati-pills" data-group="budget" role="group" aria-labelledby="sati-l-budget">
+					{
+						budgets.map(([value, thb]) => (
+							<button type="button" class="sati-pill" data-value={value} data-thb={thb} aria-pressed="false">
+								{value}
+							</button>
+						))
+					}
+					<button type="button" class="sati-pill" data-value="Prefer not to say" aria-pressed="false">Prefer not to say</button>
+				</div>
+			</div>
+			<div class="sati-field">
+				<span class="sati-lab" id="sati-l-timeline">When are you looking to buy?</span>
+				<div class="sati-pills" data-group="timeline" role="group" aria-labelledby="sati-l-timeline">
+					{
+						timelines.map((t) => (
+							<button type="button" class="sati-pill" data-value={t} aria-pressed="false">
+								{t}
+							</button>
+						))
+					}
+				</div>
+			</div>
+			<button type="button" class="sati-btn sati-next" id="sati-next">Continue</button>
+			<p class="sati-micro">Step 1 of 2. Next: where to send it.</p>
+		</div>
+		<div id="sati-step2" hidden>
+			<div class="sati-field">
+				<label class="sati-lab" for="sati-f-name">Full name</label>
+				<input class="sati-in" id="sati-f-name" name="name" type="text" autocomplete="name" required />
+			</div>
+			<div class="sati-field">
+				<label class="sati-lab" for="sati-f-email">Email</label>
+				<input class="sati-in" id="sati-f-email" name="email" type="email" autocomplete="email" required />
+			</div>
+			<div class="sati-field">
+				<label class="sati-lab" for="sati-f-phone">Phone</label>
+				<div class="sati-phone">
+					<select class="sati-in" id="sati-f-code" aria-label="Country code"></select>
+					<input class="sati-in" id="sati-f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required />
+				</div>
+			</div>
+			<div class="sati-hp" aria-hidden="true">
+				<label aria-hidden="true"
+					>Leave this field empty<input
+						type="text"
+						name="sati_hp_9x"
+						tabindex="-1"
+						autocomplete="one-time-code"
+						data-lpignore="true"
+						data-1p-ignore="true"
+					/></label
+				>
+			</div>
+			<label class="sati-consent"
+				><input type="checkbox" id="sati-f-consent" required /><span>I agree to be contacted about Sudara Phuket.</span></label
+			>
+			<button type="submit" class="sati-btn sati-submit"><span>{submit}</span></button>
+			<p class="sati-micro">
+				Your details are used only to answer this enquiry.
+				<button type="button" class="sati-back" id="sati-back">Back to step 1</button>
+			</p>
+		</div>
+	</form>
+</div>

@@ -1,0 +1,55 @@
+---
+import { MEDIA, PROOF, SITE, img } from "../content";
+import { thbM, type Catalogue } from "../catalogue";
+
+/**
+ * The home page opening: the estate film fills the screen, the header floats over it, and the
+ * headline is the only thing asking for attention. The form sits further down the page; both
+ * buttons here lead to it or to the live price list.
+ */
+interface Props {
+	c: Catalogue;
+	cta: string;
+}
+const { c, cta } = Astro.props;
+---
+
+<section class="sati-wow sati-ondark">
+	<div class="sati-wow-bg">
+		<img
+			class="sati-wow-poster"
+			src={img(MEDIA.poolAerial, 1500)}
+			srcset={`${img(MEDIA.poolAerial, 750)} 750w, ${img(MEDIA.poolAerial, 1500)} 1500w, ${img(MEDIA.poolAerial, 2500)} 2500w`}
+			sizes="100vw"
+			alt=""
+			fetchpriority="high"
+			decoding="async"
+		/>
+		<video class="sati-wow-video" src={MEDIA.heroVideo} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+		<div class="sati-wow-ov"></div>
+	</div>
+	<div class="sati-wow-copy">
+		<p class="sati-wow-eyebrow">Bangtao Beach, Phuket</p>
+		<h1>Five hundred metres <em>from the sea</em></h1>
+		<p class="sati-wow-sub">One to three bedroom residences by Dr. Allan Zeman, looked after by the team behind Andara. {c.available.length} remain.</p>
+		<div class="sati-wow-cta">
+			<button type="button" class="sati-btn sati-btn--light" data-scroll data-pos="hero">{cta}</button>
+			<a class="sati-wow-link" href="/pricing">See live prices</a>
+		</div>
+	</div>
+	<dl class="sati-wow-facts">
+		<div><dt>Leasehold from</dt><dd>THB {thbM(c.from)}</dd></div>
+		<div><dt>Residences left</dt><dd>{c.available.length} of {c.total}</dd></div>
+		<div><dt>Below freehold price</dt><dd>{c.discountPct}%</dd></div>
+		<div><dt>Handover</dt><dd>{SITE.handover}</dd></div>
+	</dl>
+	<a class="sati-wow-scroll" href="#sati-intro" aria-label="Scroll down"><span></span></a>
+</section>
+
+<section class="sati-proof">
+	<div class="sati-wrap">
+		<ul>
+			{PROOF.map(([strong, rest]) => <li><b>{strong}</b>, {rest}</li>)}
+		</ul>
+	</div>
+</section>

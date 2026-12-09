@@ -1,0 +1,19 @@
+---
+import { img } from "../content";
+
+/** A full-screen photograph with one line over it. Used between text sections on the home page. */
+interface Props {
+	image: string;
+	line: string;
+	note?: string;
+}
+const { image, line, note } = Astro.props;
+---
+
+<section class="sati-scene sati-ondark" style={`background-image:url(${img(image, 2500)})`}>
+	<div class="sati-scene-ov"></div>
+	<div class="sati-scene-copy">
+		<p class="sati-scene-line">{line}</p>
+		{note && <p class="sati-scene-note">{note}</p>}
+	</div>
+</section>

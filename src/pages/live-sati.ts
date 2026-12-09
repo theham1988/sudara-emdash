@@ -1,8 +1,4 @@
-import page from "../landing/live-sati.html?raw";
-import { landingRoute } from "../landing/serve";
+import type { APIRoute } from "astro";
 
-export const GET = landingRoute(page, {
-	title: "Sudara Residences Phuket | A home 500 metres from Bangtao Beach",
-	description:
-		"One to three bedroom residences from 52 to 117 sqm in Bangtao, set in gardens around a 50 metre pool. Request the floor plans.",
-});
+// The single-page v4 landing page moved to the keyword pages of the new site.
+export const GET: APIRoute = ({ redirect, url }) => redirect(`/luxury-residences-bangtao${url.search}`, 301);

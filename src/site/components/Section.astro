@@ -1,0 +1,353 @@
+---
+import { DISTANCES, FILMS, GALLERY, MEDIA, SITE, img, type SectionId } from "../content";
+import { thb, thbM, longDate, type Catalogue } from "../catalogue";
+import Film from "./Film.astro";
+
+/** The shared sections of a landing page. Each page picks which ones it shows and in what order. */
+interface Props {
+	id: SectionId;
+	c: Catalogue;
+	cta: string;
+}
+const { id, c, cta } = Astro.props;
+const bedName = (n: number) => ["", "One bedroom", "Two bedrooms", "Three bedrooms"][n] ?? `${n} bedrooms`;
+const eg = c.byBeds[0];
+---
+
+{
+	id === "avail" && (
+		<section class="sati-sec" id="sati-avail">
+			<div class="sati-wrap">
+				<div class="sati-ledger-head">
+					<h2 class="sati-h2">
+						{c.available.length} residences are left. These are their starting prices.
+					</h2>
+					<p class="sati-lede">
+						Phase 1 has {c.total} residences and {c.sold} are sold. Tell us the size you want and we send the price
+						and floor plan of each one still available.
+					</p>
+				</div>
+				<div class="sati-ledger">
+					{c.byBeds.map((b) => (
+						<div class="sati-row">
+							<h3>{bedName(b.beds)}</h3>
+							<p class="sati-c sati-num">{b.minSqm === b.maxSqm ? `${b.minSqm} sqm` : `${b.minSqm} to ${b.maxSqm} sqm`}</p>
+							<p class="sati-c sati-left">
+								<b>{b.count} left</b>
+							</p>
+							<p class="sati-price sati-num">
+								<small>from</small>THB {thbM(b.from)}
+							</p>
+							<button type="button" class="sati-row-cta" data-unit={`${b.beds} bedroom`} data-beds={String(b.beds)}>
+								Send me the prices
+							</button>
+						</div>
+					))}
+				</div>
+				<p class="sati-ledger-foot">
+					Leasehold prices from Sudara's live price list{c.live ? "" : ` on ${longDate(c.asOf)}`}. Prices and
+					availability change as residences sell. <a href="/pricing">See every residence and its price</a>.
+				</p>
+			</div>
+		</section>
+	)
+}
+
+{
+	id === "own" && (
+		<section class="sati-sec sati-own sati-ondark" id="sati-own">
+			<div class="sati-wrap">
+				<div class="sati-own-grid">
+					<div>
+						<h2 class="sati-h2">How you own it</h2>
+						<p class="sati-big sati-num">{c.discountPct}%</p>
+						<p class="sati-big-cap">below the freehold price of the same residence.</p>
+						{eg?.fromFreehold && (
+							<p class="sati-big-eg">
+								A one-bedroom listed at THB {thbM(eg.fromFreehold)} freehold is THB {thbM(eg.from)} leasehold. The
+								foreign freehold allocation in Phase 1 is fully taken, so the remaining residences are sold
+								leasehold.
+							</p>
+						)}
+						<button type="button" class="sati-btn sati-btn--light" data-scroll data-pos="ownership">
+							{cta}
+						</button>
+					</div>
+					<div>
+						<ul class="sati-terms">
+							<li>
+								<h3>30 years, renewable for 30 more</h3>
+								<p>A registered lease, set out in an agreement your own lawyer reviews before you sign.</p>
+							</li>
+							<li>
+								<h3>Registered at the Land Office</h3>
+								<p>The lease is registered in your name, so your rights are recognised by the Thai authorities.</p>
+							</li>
+							<li>
+								<h3>Yours to sell or transfer</h3>
+								<p>You can sell or pass on the lease, with a 1.1% transfer fee.</p>
+							</li>
+							<li>
+								<h3>1.1% to register</h3>
+								<p>Lease registration and stamp duty come to 1.1% of the price, paid once at registration.</p>
+							</li>
+						</ul>
+						<p class="sati-note">
+							<a href="/leasehold" style="color:inherit">
+								Read the full case for leasehold, with the costs worked out
+							</a>
+						</p>
+					</div>
+				</div>
+			</div>
+		</section>
+	)
+}
+
+{
+	id === "income" && (
+		<section class="sati-sec sati-estate" id="sati-income">
+			<div class="sati-wrap">
+				<div class="sati-split sati-flip">
+					<img src={img(MEDIA.cabana, 1500)} alt="Poolside cabanas beside the Pavilion" loading="lazy" decoding="async" />
+					<div>
+						<h2 class="sati-h2">Managed by the people who run Andara</h2>
+						<p class="sati-lede">
+							The Andara team, operators of Andara Resort and Villas, look after the estate and your residence.
+							Renting it out is optional.
+						</p>
+						<ul class="sati-points">
+							<li>
+								<b>15% fee on rental income.</b> Sudara Rentals, run by Andara, keeps 15% and pays owners every six
+								months.
+							</li>
+							<li>
+								<b>Stay when you like.</b> Use your residence yourself with about 30 days' notice.
+							</li>
+							<li>
+								<b>One team for decades.</b> The developer's own hospitality team manages the estate after handover
+								instead of passing it to a third party.
+							</li>
+							<li>
+								<b>No promise of a yield.</b> Rental income is not guaranteed. Ask for the rental projection and judge
+								the numbers yourself.
+							</li>
+						</ul>
+						<button type="button" class="sati-link" data-scroll data-pos="income">
+							Request the rental projection
+						</button>
+					</div>
+				</div>
+			</div>
+		</section>
+	)
+}
+
+{
+	id === "inside" && (
+		<section class="sati-sec" id="sati-inside">
+			<div class="sati-wrap">
+				<h2 class="sati-h2">Built to live in for months, not nights</h2>
+				<p class="sati-lede">
+					A Sudara one-bedroom starts at 52 sqm and a two-bedroom at 80. The rooms, storage and kitchen are planned
+					for long stays.
+				</p>
+				<div class="sati-gal" tabindex="0" aria-label="Photos of a two-bedroom residence">
+					{GALLERY.map((g) => (
+						<figure>
+							<img src={img(g.src, 1000)} alt={g.alt} loading="lazy" decoding="async" width="1000" height="667" />
+							<figcaption>{g.cap}</figcaption>
+						</figure>
+					))}
+				</div>
+				<ul class="sati-amen">
+					<li>
+						<b>2.75 m ceilings</b>Full-height glass on the garden or pool side.
+					</li>
+					<li>
+						<b>Quiet by construction</b>Each residence is its own concrete shell, with an air gap to the next.
+					</li>
+					<li>
+						<b>Storage for a long stay</b>Wardrobes on both sides and overhead space for suitcases.
+					</li>
+					<li>
+						<b>Air conditioning built in</b>No units on the walls.
+					</li>
+					<li>
+						<b>Private garden or plunge pool</b>On selected ground-floor residences.
+					</li>
+					<li>
+						<b>Furnished if you want it</b>The furniture and houseware packages make it ready to move into.
+					</li>
+				</ul>
+			</div>
+		</section>
+	)
+}
+
+{
+	id === "films" && (
+		<section class="sati-sec sati-films sati-ondark" id="sati-films">
+			<div class="sati-wrap">
+				<h2 class="sati-h2">See it before you ask for anything</h2>
+				<div class="sati-film-grid">
+					<Film film={FILMS.walkthrough} poster={img(MEDIA.livingWide, 1500)} />
+					<div class="sati-film-side">
+						<Film film={FILMS.flythrough} poster={img(MEDIA.poolAerial, 1000)} />
+						<Film film={FILMS.zeman} />
+					</div>
+				</div>
+			</div>
+		</section>
+	)
+}
+
+{
+	id === "estate" && (
+		<section class="sati-sec sati-estate" id="sati-estate">
+			<div class="sati-wrap">
+				<div class="sati-split">
+					<img src={img(MEDIA.poolSeating, 1500)} alt="The main pool with in-water seating" loading="lazy" decoding="async" />
+					<div>
+						<h2 class="sati-h2">{c.total} residences, and 40% of the land left as garden</h2>
+						<p class="sati-lede">Fewer, larger homes in three six-storey buildings around a 50 metre pool.</p>
+						<ul class="sati-points">
+							<li>
+								<b>The Pavilion.</b> Cafe, fitness centre, yoga terrace and co-working space.
+							</li>
+							<li>
+								<b>For families.</b> Kids club, kids pool, pool lounges and car-free paths.
+							</li>
+							<li>
+								<b>Parking below ground.</b> Every car is parked in the basement, with EV charging.
+							</li>
+							<li>
+								<b>Lower running costs.</b> Solar panels power the common areas and rainwater irrigates the gardens.
+							</li>
+							<li>
+								<b>Concierge.</b> The Andara team on call for owners and their guests.
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+	)
+}
+
+{
+	id === "loc" && (
+		<section class="sati-sec sati-loc sati-ondark" id="sati-loc">
+			<img class="sati-loc-img" src={img(MEDIA.aerial, 1500)} alt="" loading="lazy" decoding="async" />
+			<div class="sati-loc-ov" />
+			<div class="sati-wrap">
+				<h2 class="sati-h2">In the middle of Bangtao, on Phuket's west coast</h2>
+				<p class="sati-lede">Walk to the beach. Everything else is a short drive.</p>
+				<ul class="sati-dist">
+					{DISTANCES.map(([place, far]) => (
+						<li>
+							{place}
+							<b>{far}</b>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+	)
+}
+
+{
+	id === "team" && (
+		<section class="sati-sec" id="sati-team">
+			<div class="sati-wrap">
+				<div class="sati-team">
+					<img src={img(MEDIA.zeman, 750)} alt="Dr. Allan Zeman" loading="lazy" decoding="async" />
+					<div>
+						<h2 class="sati-h2">Who is behind it</h2>
+						<ul class="sati-team-list" style="margin-top:36px">
+							<li>
+								<h3>Dr. Allan Zeman, developer</h3>
+								<p>
+									Founder of Lan Kwai Fong in Hong Kong and chairman of the Lan Kwai Fong Group. He built Andara
+									Resort and Villas in Phuket twenty years ago.
+								</p>
+							</li>
+							<li>
+								<h3>Paradise Group, architect</h3>
+								<p>The design practice behind Andara Resort and Villas.</p>
+							</li>
+							<li>
+								<h3>Andara, management</h3>
+								<p>
+									The hospitality team that runs Andara Resort and Villas manages the estate, the concierge and
+									the optional rental programme.
+								</p>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+	)
+}
+
+{
+	id === "build" && (
+		<section class="sati-sec sati-estate" id="sati-build">
+			<div class="sati-wrap">
+				<div class="sati-split">
+					<Film film={FILMS.construction} />
+					<div>
+						<h2 class="sati-h2">Handover is expected in {SITE.handover}</h2>
+						<p class="sati-lede">Main construction is expected to complete in {SITE.construction}.</p>
+						<ul class="sati-points">
+							<li>
+								<b>November 2026.</b> The Pavilion is being enclosed, Block A is receiving its final exterior coat
+								and landscaping has begun.
+							</li>
+							<li>
+								<b>Block A first.</b> Several residences are expected to be substantially complete by the end of
+								2026.
+							</li>
+							<li>
+								<b>Warranty.</b> Five years structural and two years non-structural.
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+	)
+}
+
+{
+	id === "buy" && (
+		<section class="sati-sec sati-buy" id="sati-buy">
+			<div class="sati-wrap">
+				<h2 class="sati-h2">Buying from overseas, step by step</h2>
+				<p class="sati-lede">You do not need to be in Phuket. Most of it happens by video call and DocuSign.</p>
+				<ol class="sati-steps">
+					<li>
+						<h3>See it on a video call</h3>
+						<p>An advisor walks you through the residence you are considering, live.</p>
+					</li>
+					<li>
+						<h3>Reserve with THB {thb(c.reservation)}</h3>
+						<p>The fee secures the residence and is credited to your price. You sign the reservation by DocuSign.</p>
+					</li>
+					<li>
+						<h3>Sign and pay 35%</h3>
+						<p>Sudara's lawyer sends the full agreement for your own lawyer to review before you sign.</p>
+					</li>
+					<li>
+						<h3>Pay the rest as it is built</h3>
+						<p>
+							45% falls due only at construction completion and handover. Your lease is registered about 90 days
+							after full payment.
+						</p>
+					</li>
+				</ol>
+			</div>
+		</section>
+	)
+}

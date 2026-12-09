@@ -1,0 +1,303 @@
+---
+import Band from "../site/components/Band.astro";
+import Faq from "../site/components/Faq.astro";
+import Layout from "../site/components/Layout.astro";
+import LeadForm from "../site/components/LeadForm.astro";
+import Section from "../site/components/Section.astro";
+import { extras, fill, getCatalogue, longDate, thb, thbM } from "../site/catalogue";
+import { FAQS, SITE } from "../site/content";
+
+// Every residence still available, read from Sudara's live price list on each request.
+const c = await getCatalogue();
+const t = (s: string) => fill(s, c);
+const faqKeys = ["costs", "freehold", "reserve", "furnished", "finance", "remote"] as const;
+const faqs = faqKeys.map((k) => ({ ...FAQS[k], a: t(FAQS[k].a) }));
+const floorName = (f: string) => (f === "Ground" ? "ground floor" : `${f} floor`);
+const bedLabel = (n: number) => `${n} bedroom${n > 1 ? "s" : ""}`;
+const first = c.available[0];
+const firstX = extras(first, c);
+const CTA = "Get the floor plans";
+const SUBMIT = "Send me the floor plans";
+---
+
+<Layout
+	title="Sudara Phuket Price List | Every Residence Available"
+	description={t(
+		"Live prices for the {n} residences still available at Sudara Phuket: size, floor, leasehold price and every cost on top. From THB {from}.",
+	)}
+	path="/pricing"
+	variant="pricing"
+	submit={SUBMIT}
+	success="Your floor plans are on their way. A Sudara advisor will contact you shortly."
+	cta={CTA}
+	crumb="Price list"
+	faqs={faqs}
+>
+	<section class="sati-head sati-ondark">
+		<div class="sati-wrap">
+			<p class="sati-crumb"><a href="/">Sudara Residences</a> / Price list</p>
+			<h1>Sudara price list: every residence still available</h1>
+			<p class="sati-lede">
+				{c.available.length} of {c.total} residences are left. The prices below are leasehold, {c.discountPct}% under
+				the freehold price of the same residence, and come straight from Sudara's live price list{
+					c.live ? "" : ` as it stood on ${longDate(c.asOf)}`
+				}.
+			</p>
+			<dl class="sati-facts">
+				{
+					c.byBeds.map((b) => (
+						<div>
+							<dt>
+								{bedLabel(b.beds)}, {b.count} left
+							</dt>
+							<dd>from THB {thbM(b.from)}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</section>
+
+	<section class="sati-sec" id="sati-list">
+		<div class="sati-wrap">
+			<h2 class="sati-h2">Choose a residence</h2>
+			<p class="sati-lede">
+				Ask for the floor plan of any residence and an advisor sends it with the payment plan. Nothing is reserved
+				until you sign.
+			</p>
+			<div class="sati-tools">
+				<div class="sati-pills" id="sati-filter" role="group" aria-label="Filter by bedrooms">
+					<button type="button" class="sati-pill" data-beds="all" aria-pressed="true">All {c.available.length}</button>
+					{
+						c.byBeds.map((b) => (
+							<button type="button" class="sati-pill" data-beds={String(b.beds)} aria-pressed="false">
+								{bedLabel(b.beds)}
+							</button>
+						))
+					}
+				</div>
+				<label
+					>Show prices also in
+					<select id="sati-cur" aria-label="Second currency">
+						<option value="">THB only</option>
+						<option>USD</option><option>EUR</option><option>GBP</option><option>AUD</option><option>SGD</option>
+						<option>HKD</option><option>CNY</option><option>CHF</option><option>CAD</option>
+					</select>
+				</label>
+			</div>
+			<table class="sati-units">
+				<thead>
+					<tr>
+						<th scope="col">Residence</th>
+						<th scope="col">Home</th>
+						<th scope="col">Position</th>
+						<th scope="col">Leasehold price</th>
+						<th scope="col">Freehold price</th>
+						<th scope="col"><span class="sati-hp">Action</span></th>
+					</tr>
+				</thead>
+				<tbody>
+					{
+						c.available.map((u) => {
+							const x = extras(u, c);
+							return (
+								<tr
+									data-code={u.code}
+									data-beds={String(u.beds)}
+									data-label={`${u.code}, ${bedLabel(u.beds)}, ${u.sqm} sqm`}
+									data-price={u.leasehold}
+									data-reg={x.registration}
+									data-sink={x.sinkingFund}
+									data-cam={x.camYearly}
+									data-furn={u.furniture}
+									data-house={u.houseware}
+								>
+									<td class="sati-code">{u.code}</td>
+									<td>
+										{bedLabel(u.beds)}, <span class="sati-num">{u.sqm} sqm</span>
+										<span class="sati-fx2">{u.type}</span>
+									</td>
+									<td>
+										Block {u.block}, {floorName(u.floor)}
+									</td>
+									<td class="sati-lh sati-num" data-thb={u.leasehold}>
+										THB {thb(u.leasehold)}
+										<span class="sati-fx2" data-fx />
+									</td>
+									<td class="sati-num">{u.freehold ? <span class="sati-strike">THB {thb(u.freehold)}</span> : ""}</td>
+									<td>
+										<button type="button" class="sati-row-cta" data-unit={u.code} data-beds={String(u.beds)}>
+											Request floor plan
+										</button>
+									</td>
+								</tr>
+							);
+						})
+					}
+				</tbody>
+			</table>
+			<p class="sati-note">
+				The freehold price is shown for comparison only: the foreign freehold allocation is taken. Prices are in
+				Thai baht. Other currencies are converted at the day's reference rate as a guide and are not a quote.
+				Prices and availability change as residences sell.
+			</p>
+		</div>
+	</section>
+
+	<section class="sati-sec sati-calc" id="sati-costs">
+		<div class="sati-wrap">
+			<div class="sati-calc-grid">
+				<div>
+					<h2 class="sati-h2">What you pay on top of the price</h2>
+					<p class="sati-lede">
+						Three charges come with the residence itself. Pick one to see them in baht.
+					</p>
+					<select id="sati-pick" aria-label="Residence">
+						{
+							c.available.map((u) => (
+								<option value={u.code}>
+									{u.code}, {bedLabel(u.beds)}, {u.sqm} sqm
+								</option>
+							))
+						}
+					</select>
+				</div>
+				<div>
+					<table class="sati-table sati-num">
+						<tbody>
+							<tr>
+								<th scope="row">Leasehold price</th>
+								<td>The residence, with built-in wardrobes, cabinets and kitchen</td>
+								<td class="sati-r" id="sati-c-price">THB {thb(first.leasehold)}</td>
+							</tr>
+							<tr>
+								<th scope="row">Lease registration and stamp duty</th>
+								<td>1.1% of the price, once, at registration</td>
+								<td class="sati-r" id="sati-c-reg">THB {thb(firstX.registration)}</td>
+							</tr>
+							<tr>
+								<th scope="row">Sinking fund</th>
+								<td>THB {thb(c.sinking)} per sqm, once</td>
+								<td class="sati-r" id="sati-c-sink">THB {thb(firstX.sinkingFund)}</td>
+							</tr>
+							<tr>
+								<th scope="row">Common area fee</th>
+								<td>THB {c.cam} per sqm a month, billed yearly</td>
+								<td class="sati-r"><span id="sati-c-cam">THB {thb(firstX.camYearly)}</span> a year</td>
+							</tr>
+							<tr>
+								<th scope="row">Furniture and houseware</th>
+								<td>Optional. Needed only if you join Sudara Rentals</td>
+								<td class="sati-r" id="sati-c-furn">THB {thb(first.furniture + first.houseware)}</td>
+							</tr>
+						</tbody>
+						<tfoot>
+							<tr>
+								<td colspan="2">Paid once, on top of the price</td>
+								<td class="sati-r" id="sati-c-once">THB {thb(firstX.once)}</td>
+							</tr>
+						</tfoot>
+					</table>
+					<p class="sati-note">
+						To reserve you pay THB {thb(c.reservation)}, which is credited to your price. The common area fee follows
+						actual running costs and may change. Optional in-residence management starts at about THB 5,500 a month.
+						Fees and taxes as at {SITE.factsAsAt}.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="sati-sec sati-formsec sati-ondark" id="sati-ask">
+		<div class="sati-wrap">
+			<div class="sati-formsec-grid">
+				<div>
+					<h2 class="sati-h2">Get the floor plans and the payment plan</h2>
+					<p class="sati-lede">Tell us what you are looking for and a Sudara advisor replies by email.</p>
+					<ul class="sati-points">
+						<li><b>Floor plans.</b> For the residences that match what you ask for.</li>
+						<li><b>The payment schedule.</b> 35% on signing, and 45% only at completion and handover.</li>
+						<li><b>A live video tour.</b> An advisor walks you through the residence on a call, if you want one.</li>
+					</ul>
+				</div>
+				<LeadForm c={c} title={CTA} note="Floor plans, prices and the payment plan, sent by email." submit={SUBMIT} />
+			</div>
+		</div>
+	</section>
+
+	<Section id="own" c={c} cta={CTA} />
+	<Section id="buy" c={c} cta={CTA} />
+	<Faq
+		title="Questions about price"
+		note={`Fees, taxes and dates as at ${SITE.factsAsAt}. Your agreements set the final terms.`}
+		items={faqs}
+	/>
+	<Band title="Ask for the floor plan of the residence you like" cta={CTA} />
+</Layout>
+
+<script>
+	// Price list: bedroom filter, optional second currency, and the cost breakdown per residence.
+	const root = document.getElementById("sati-lp")!;
+	const rows = Array.from(root.querySelectorAll<HTMLTableRowElement>(".sati-units tbody tr"));
+	const money = (n: number) => "THB " + Math.round(n).toLocaleString("en-US");
+	const push = (o: Record<string, unknown>) => ((window as any).dataLayer = (window as any).dataLayer || []).push(o);
+
+	// filter
+	const filter = root.querySelector("#sati-filter")!;
+	filter.addEventListener("click", (e) => {
+		const b = (e.target as HTMLElement).closest<HTMLElement>(".sati-pill");
+		if (!b) return;
+		const beds = b.dataset.beds!;
+		rows.forEach((r) => (r.hidden = beds !== "all" && r.dataset.beds !== beds));
+		push({ event: "price_filter", bedrooms: beds });
+	});
+
+	// cost breakdown
+	const pick = root.querySelector<HTMLSelectElement>("#sati-pick")!;
+	const set = (id: string, v: string) => (root.querySelector("#" + id)!.textContent = v);
+	function show(code: string) {
+		const r = rows.find((x) => x.dataset.code === code);
+		if (!r) return;
+		const d = r.dataset;
+		set("sati-c-price", money(+d.price!));
+		set("sati-c-reg", money(+d.reg!));
+		set("sati-c-sink", money(+d.sink!));
+		set("sati-c-cam", money(+d.cam!));
+		set("sati-c-furn", money(+d.furn! + +d.house!));
+		set("sati-c-once", money(+d.reg! + +d.sink!));
+		rows.forEach((x) => x.classList.toggle("sati-sel", x === r));
+		pick.value = code;
+	}
+	pick.addEventListener("change", () => {
+		show(pick.value);
+		push({ event: "price_costs", unit_name: pick.value });
+	});
+	// asking for a floor plan also selects that residence in the breakdown
+	rows.forEach((r) => r.querySelector("[data-unit]")!.addEventListener("click", () => show(r.dataset.code!)));
+
+	// second currency, as a guide only
+	const cur = root.querySelector<HTMLSelectElement>("#sati-cur")!;
+	let rates: Record<string, number> | null = null;
+	async function convert() {
+		const code = cur.value;
+		const cells = root.querySelectorAll<HTMLElement>("[data-thb]");
+		if (!code) return cells.forEach((c) => (c.querySelector("[data-fx]")!.textContent = ""));
+		try {
+			if (!rates) {
+				const res = await fetch("https://api.frankfurter.dev/v1/latest?base=THB");
+				rates = (await res.json()).rates;
+			}
+			const rate = rates![code];
+			if (!rate) return;
+			cells.forEach((c) => {
+				const v = +c.dataset.thb! * rate;
+				c.querySelector("[data-fx]")!.textContent =
+					"about " + new Intl.NumberFormat("en-US", { style: "currency", currency: code, maximumFractionDigits: 0 }).format(Math.round(v / 100) * 100);
+			});
+			push({ event: "price_currency", currency: code });
+		} catch {
+			cur.value = "";
+		}
+	}
+	cur.addEventListener("change", convert);
+</script>

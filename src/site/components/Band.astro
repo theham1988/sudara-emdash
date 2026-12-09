@@ -1,0 +1,18 @@
+---
+import { MEDIA, img } from "../content";
+
+/** Closing call to action over a photograph. */
+interface Props {
+	title: string;
+	cta: string;
+}
+const { title, cta } = Astro.props;
+---
+
+<section class="sati-sec sati-band sati-ondark">
+	<img src={img(MEDIA.clubhouse, 1500)} alt="" loading="lazy" decoding="async" />
+	<div class="sati-wrap">
+		<h2>{title}</h2>
+		<button type="button" class="sati-btn sati-btn--light" data-scroll data-pos="footer">{cta}</button>
+	</div>
+</section>

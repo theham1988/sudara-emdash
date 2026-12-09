@@ -1,26 +1,42 @@
 ---
-import Base from "../layouts/Base.astro";
+import "../site/site.css";
+import "../site/extra.css";
+import { LANDINGS, MEDIA, NAV, SITE, img } from "../site/content";
+
+Astro.response.status = 404;
 ---
 
-<Base title="Page not found">
-	<section class="container empty-state">
-		<p class="display not-found__code">404</p>
-		<h1 class="display empty-state__title">Page not found</h1>
-		<p class="lead">
-			This room is empty. The page you’re looking for doesn’t exist or has moved.
-		</p>
-		<div class="actions">
-			<a href="/" class="btn btn-lg">Go home</a>
-			<a href="/contact" class="btn btn-lg btn-secondary">Contact us</a>
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Page not found | {SITE.name}</title>
+		<meta name="robots" content="noindex" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Cormorant+Garamond:ital@0;1&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<div id="sati-lp">
+			<header class="sati-top sati-ondark">
+				<div class="sati-wrap">
+					<a class="sati-top-logo" href="/"><img src={img(MEDIA.logo, 300)} alt={SITE.name} width="120" height="26" /></a>
+					<nav class="sati-nav" aria-label="Main">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+				</div>
+			</header>
+			<main class="sati-sec">
+				<div class="sati-wrap">
+					<h1 class="sati-h2">That page is not here</h1>
+					<p class="sati-lede">These are:</p>
+					<ul class="sati-points" style="max-width:640px">
+						<li><a href="/">Sudara Residences, home</a></li>
+						{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+						{LANDINGS.map((l) => <li><a href={`/${l.slug}`}>{l.h1.split(",")[0]}</a></li>)}
+					</ul>
+				</div>
+			</main>
 		</div>
-	</section>
-</Base>
-
-<style>
-	.not-found__code {
-		font-size: clamp(120px, 22vw, 240px);
-		line-height: 0.85;
-		letter-spacing: var(--tracking-tight);
-		color: var(--color-muted);
-	}
-</style>
+	</body>
+</html>

@@ -1,0 +1,13 @@
+---
+/** Click-to-play YouTube tile. Nothing loads from YouTube until the visitor presses play. */
+interface Props {
+	film: { id: string; title: string; note: string };
+	/** Poster image. Defaults to the YouTube thumbnail. */
+	poster?: string;
+}
+const { film, poster = `https://i.ytimg.com/vi/${film.id}/hqdefault.jpg` } = Astro.props;
+---
+
+<button type="button" class="sati-yt" data-yt={film.id} data-title={film.title} style={`background-image:url(${poster})`}>
+	<span class="sati-play"><i></i><span>{film.title}<small>{film.note}</small></span></span>
+</button>

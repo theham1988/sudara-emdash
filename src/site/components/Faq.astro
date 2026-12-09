@@ -1,0 +1,41 @@
+---
+/** FAQ accordion. Answers are plain text; with lead, the first sentence is set in bold. */
+interface Props {
+	title: string;
+	note: string;
+	items: { q: string; a: string; lead?: boolean }[];
+}
+const { title, note, items } = Astro.props;
+const split = (a: string) => {
+	const i = a.indexOf(". ");
+	return i === -1 ? [a, ""] : [a.slice(0, i + 1), a.slice(i + 1)];
+};
+---
+
+<section class="sati-sec" id="sati-faq">
+	<div class="sati-wrap">
+		<div class="sati-faq-grid">
+			<div>
+				<h2 class="sati-h2">{title}</h2>
+				<p class="sati-lede">{note}</p>
+			</div>
+			<div class="sati-faq-list">
+				{
+					items.map((f, i) => (
+						<details open={i === 0}>
+							<summary>{f.q}</summary>
+							{f.lead ? (
+								<p>
+									<b>{split(f.a)[0]}</b>
+									{split(f.a)[1]}
+								</p>
+							) : (
+								<p>{f.a}</p>
+							)}
+						</details>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>

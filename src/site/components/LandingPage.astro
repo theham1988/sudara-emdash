@@ -1,0 +1,132 @@
+---
+import { FAQS, SITE, type Landing } from "../content";
+import { fill, getCatalogue } from "../catalogue";
+import Band from "./Band.astro";
+import Faq from "./Faq.astro";
+import Hero from "./Hero.astro";
+import HeroWow from "./HeroWow.astro";
+import LeadForm from "./LeadForm.astro";
+import LeaseCase from "./LeaseCase.astro";
+import AvailCards from "./AvailCards.astro";
+import Scene from "./Scene.astro";
+import Layout from "./Layout.astro";
+import Section from "./Section.astro";
+import { MEDIA, img } from "../content";
+
+/** One keyword-matched landing page, built from an entry in content.ts. */
+interface Props {
+	page: Landing;
+}
+const { page } = Astro.props;
+const c = await getCatalogue();
+const t = (s: string) => fill(s, c);
+const faqs = page.faqs.map((k) => ({ ...FAQS[k], a: t(FAQS[k].a) }));
+const path = page.slug ? `/${page.slug}` : "/";
+const home = !page.slug;
+---
+
+<Layout
+	title={page.title}
+	description={t(page.description)}
+	path={path}
+	variant={page.variant}
+	submit={page.submit}
+	success={page.success}
+	cta={page.cta}
+	crumb={page.slug ? page.h1.split(",")[0] : undefined}
+	faqs={faqs}
+	preloadImage={img(MEDIA.poolAerial, 1500)}
+	overlay={home}
+>
+	{
+		home ? (
+			<HeroWow c={c} cta={page.cta} />
+		) : (
+		<Hero
+		c={c}
+		h1={page.h1}
+		sub={t(page.sub)}
+		cta={page.cta}
+		formTitle={page.formTitle}
+		formNote={page.formNote}
+		submit={page.submit}
+		purpose={page.purpose}
+	/>
+		)
+	}
+
+	{
+		home ? (
+			<section class="sati-sec sati-nums-sec sati-ondark" id="sati-intro">
+				<div class="sati-wrap">
+					<p class="sati-kicker">Sudara Residences, Bangtao</p>
+					<h2 class="sati-h2">A low-density estate by the people behind Andara</h2>
+					<p class="sati-lede">{t(page.intro.lede)}</p>
+					<ul class="sati-nums">
+						<li><b>500<small>m</small></b><span>to Bangtao Beach, on foot</span></li>
+						<li><b>{c.total}</b><span>residences in three six-storey buildings</span></li>
+						<li><b>40<small>%</small></b><span>of the land left as garden</span></li>
+						<li><b>50<small>m</small></b><span>pool at the centre of the estate</span></li>
+					</ul>
+				</div>
+			</section>
+		) : (
+	<section class="sati-sec" id="sati-intro">
+		<div class="sati-wrap">
+			<div class="sati-intro-grid">
+				<div>
+					<h2 class="sati-h2">{page.intro.h2}</h2>
+					<p class="sati-lede">{t(page.intro.lede)}</p>
+					<button type="button" class="sati-link" data-scroll data-pos="intro">{page.cta}</button>
+				</div>
+				<ul class="sati-points">
+					{
+						page.intro.points.map(([strong, rest]) => (
+							<li>
+								<b>{strong}</b> {t(rest)}
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+	</section>
+		)
+	}
+
+	{
+		home && (
+			<>
+				<Scene image={MEDIA.poolSeating} line="Fewer homes. More garden." note="Every car is parked below ground, so the estate between the buildings is water and green." />
+				<AvailCards c={c} />
+				<section class="sati-sec sati-formsec sati-ondark" id="sati-ask">
+					<div class="sati-wrap">
+						<div class="sati-formsec-grid">
+							<div>
+								<h2 class="sati-h2">Ask for the price list</h2>
+								<p class="sati-lede">Tell us what you are looking for and a Sudara advisor replies by email.</p>
+								<ul class="sati-points">
+									<li><b>Every price.</b> Each residence still available, with its floor plan.</li>
+									<li><b>The payment schedule.</b> 35% on signing, and 45% only at completion and handover.</li>
+									<li><b>A live video tour.</b> An advisor walks you through the residence on a call, if you want one.</li>
+								</ul>
+							</div>
+							<LeadForm c={c} title={page.formTitle} note={page.formNote} submit={page.submit} purpose={page.purpose} />
+						</div>
+					</div>
+				</section>
+				<Section id="own" c={c} cta={page.cta} />
+				<LeaseCase c={c} part="saving" />
+				<Scene image={MEDIA.balcony} line="Morning, from your own terrace." />
+			</>
+		)
+	}
+	{page.sections.filter((id) => !home || (id !== "avail" && id !== "own")).map((id) => <Section id={id} c={c} cta={page.cta} />)}
+
+	<Faq
+		title="Questions buyers ask first"
+		note={`Fees, taxes and dates as at ${SITE.factsAsAt}. Your agreements set the final terms.`}
+		items={faqs}
+	/>
+	<Band title={page.bandTitle} cta={page.cta} />
+</Layout>

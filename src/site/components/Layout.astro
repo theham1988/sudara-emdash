@@ -1,0 +1,205 @@
+---
+import "../site.css";
+import "../extra.css";
+import { HOME, LANDINGS, MEDIA, NAV, SITE, img } from "../content";
+
+interface Props {
+	title: string;
+	description: string;
+	/** Path on the site, starting with "/". */
+	path: string;
+	/** Sent with every lead and to GTM. */
+	variant: string;
+	/** Gateway form id. All pages share one unless a page needs its own Lead Source. */
+	formId?: string;
+	submit: string;
+	success: string;
+	/** Label of the floating button that scrolls to the form. */
+	cta: string;
+	/** Shown in the breadcrumb data. Empty on the home page. */
+	crumb?: string;
+	faqs?: { q: string; a: string }[];
+	preloadImage?: string;
+	/** A stand-alone landing page: the menu jumps within the page and nothing links away from it. */
+	solo?: boolean;
+	/** The header floats over a full-screen hero instead of sitting above the page. */
+	overlay?: boolean;
+}
+const {
+	title,
+	description,
+	path,
+	variant,
+	formId = "sudara_invest",
+	submit,
+	success,
+	cta,
+	crumb,
+	faqs = [],
+	preloadImage,
+	solo = false,
+	overlay = false,
+} = Astro.props;
+const nav = solo
+	? [
+			{ href: "#sati-avail", label: "Prices" },
+			{ href: "#sati-compare", label: "Why leasehold" },
+		]
+	: NAV;
+
+// Previews on workers.dev and localhost stay out of Google and do not load GTM, so they never
+// count as visits or conversions.
+const host = Astro.url.hostname;
+const staging = host.endsWith(".workers.dev") || host === "localhost" || host === "127.0.0.1";
+const canonical = `${SITE.origin}${path === "/" ? "/" : path}`;
+
+Astro.response.headers.set("Cache-Control", "public, max-age=300");
+if (staging) Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
+
+const ld: object[] = [
+	{
+		"@context": "https://schema.org",
+		"@type": "Organization",
+		name: SITE.name,
+		legalName: SITE.company,
+		url: SITE.origin,
+		logo: img(MEDIA.logo, 500),
+		sameAs: [SITE.mainSite],
+		address: { "@type": "PostalAddress", streetAddress: SITE.gallery, addressCountry: "TH" },
+	},
+];
+if (crumb) {
+	ld.push({
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: [
+			{ "@type": "ListItem", position: 1, name: "Sudara Residences", item: `${SITE.origin}/` },
+			{ "@type": "ListItem", position: 2, name: crumb, item: canonical },
+		],
+	});
+}
+if (faqs.length) {
+	ld.push({
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		mainEntity: faqs.map((f) => ({
+			"@type": "Question",
+			name: f.q,
+			acceptedAnswer: { "@type": "Answer", text: f.a },
+		})),
+	});
+}
+
+const gtmHead = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${SITE.gtmId}');`;
+const footLinks = [
+	{ href: "/", label: "Home" },
+	...NAV,
+	...LANDINGS.map((l) => ({ href: `/${l.slug}`, label: l.h1.split(",")[0] })),
+];
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		{staging && <meta name="robots" content="noindex, nofollow" />}
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={SITE.name} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={img(MEDIA.poolAerial, 1500)} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="theme-color" content="#2B2B2B" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="preconnect" href="https://images.squarespace-cdn.com" />
+		{preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Cormorant+Garamond:ital@0;1&display=swap"
+			rel="stylesheet"
+		/>
+		{!staging && <script is:inline set:html={gtmHead} />}
+		{ld.map((block) => <script is:inline type="application/ld+json" set:html={JSON.stringify(block)} />)}
+	</head>
+	<body>
+		{
+			!staging && (
+				<noscript>
+					<iframe
+						src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtmId}`}
+						height="0"
+						width="0"
+						style="display:none;visibility:hidden"
+					/>
+				</noscript>
+			)
+		}
+		<div
+			id="sati-lp"
+			lang="en"
+			data-variant={variant}
+			data-form-id={formId}
+			data-submit={submit}
+			data-success={success}
+			data-solo={solo ? "" : undefined}
+		>
+			<a class="sati-skip" href="#sati-main">Skip to content</a>
+			<header class:list={["sati-top", "sati-ondark", { "sati-top--over": overlay }]}>
+				<div class="sati-wrap">
+					<a class="sati-top-logo" href={solo ? path : "/"} aria-label={`${SITE.name}, home`}>
+						<img src={img(MEDIA.logo, 300)} alt={SITE.name} width="120" height="26" />
+					</a>
+					<nav class="sati-nav" aria-label="Main">
+						{
+							nav.map((n) => (
+								<a href={n.href} aria-current={path === n.href ? "page" : undefined}>
+									{n.label}
+								</a>
+							))
+						}
+						<button type="button" class="sati-btn" data-scroll data-pos="header">{cta}</button>
+					</nav>
+				</div>
+			</header>
+
+			<main id="sati-main">
+				<slot />
+			</main>
+
+			<footer class="sati-foot sati-ondark">
+				<div class="sati-wrap">
+					<img src={img(MEDIA.logo, 300)} alt={SITE.name} width="110" height="24" loading="lazy" />
+					<nav class="sati-foot-nav" aria-label="Pages">
+						{footLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+					</nav>
+					<p>
+						Sales gallery: {SITE.gallery}. Open {SITE.galleryHours}.
+					</p>
+					<p>
+						Images are artist's impressions. Prices and availability come from Sudara's live price list and
+						change as residences sell. Fees, taxes and dates are as at {SITE.factsAsAt} and subject to change.
+						Rental income is not guaranteed. Your reservation agreement and definitive agreements set the final
+						terms. Nothing on this site is legal, tax or investment advice.
+					</p>
+					<p>
+						<a href={SITE.privacyUrl} target="_blank" rel="noopener">Privacy Policy</a> &nbsp; &copy; {year}
+						Sudara Phuket, {SITE.company}
+					</p>
+				</div>
+			</footer>
+
+			<div class="sati-sticky">
+				<button type="button" class="sati-btn" data-scroll data-pos="sticky_bar">{cta}</button>
+			</div>
+		</div>
+		<script>
+			import "../client.js";
+		</script>
+	</body>
+</html>

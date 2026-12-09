@@ -1,8 +1,4 @@
-import page from "../landing/invest-sati.html?raw";
-import { landingRoute } from "../landing/serve";
+import type { APIRoute } from "astro";
 
-export const GET = landingRoute(page, {
-	title: "Sudara Residences Phuket | Leasehold residences in Bangtao",
-	description:
-		"One to three bedroom leasehold residences 500 metres from Bangtao Beach, managed by the Andara team. Request the price list.",
-});
+// The single-page v4 landing page moved to the keyword pages of the new site.
+export const GET: APIRoute = ({ redirect, url }) => redirect(`/phuket-property-investment${url.search}`, 301);

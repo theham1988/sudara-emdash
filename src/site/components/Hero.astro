@@ -1,0 +1,57 @@
+---
+import { MEDIA, PROOF, SITE, img } from "../content";
+import { thbM, type Catalogue } from "../catalogue";
+import LeadForm from "./LeadForm.astro";
+
+interface Props {
+	c: Catalogue;
+	h1: string;
+	sub: string;
+	cta: string;
+	formTitle: string;
+	formNote: string;
+	submit: string;
+	purpose?: string;
+	poster?: string;
+}
+const { c, h1, sub, cta, formTitle, formNote, submit, purpose, poster = MEDIA.poolAerial } = Astro.props;
+---
+
+<section class="sati-hero sati-ondark">
+	<div class="sati-hero-canvas">
+		<div class="sati-hero-bg">
+			<img
+				class="sati-hero-poster"
+				src={img(poster, 1500)}
+				srcset={`${img(poster, 750)} 750w, ${img(poster, 1500)} 1500w, ${img(poster, 2500)} 2500w`}
+				sizes="100vw"
+				alt=""
+				fetchpriority="high"
+				decoding="async"
+			/>
+			<video class="sati-hero-video" data-mp4={MEDIA.heroVideo} data-webm="" data-poster="" muted loop playsinline preload="none" aria-hidden="true"></video>
+			<div class="sati-hero-ov"></div>
+		</div>
+		<div class="sati-hero-copy">
+			<h1>{h1}</h1>
+			<p class="sati-sub">{sub}</p>
+			<dl class="sati-facts">
+				<div><dt>Leasehold from</dt><dd>THB {thbM(c.from)}</dd></div>
+				<div><dt>Residences left</dt><dd>{c.available.length} of {c.total}</dd></div>
+				<div><dt>Handover</dt><dd>{SITE.handover}</dd></div>
+			</dl>
+			<button type="button" class="sati-btn sati-btn--light" data-scroll data-pos="hero">{cta}</button>
+		</div>
+	</div>
+	<div class="sati-hero-formcol">
+		<LeadForm c={c} title={formTitle} note={formNote} submit={submit} purpose={purpose} />
+	</div>
+</section>
+
+<section class="sati-proof">
+	<div class="sati-wrap">
+		<ul>
+			{PROOF.map(([strong, rest]) => <li><b>{strong}</b>, {rest}</li>)}
+		</ul>
+	</div>
+</section>
