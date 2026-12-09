@@ -299,6 +299,9 @@ root.classList.add('sati-js');
 secs.forEach(function(s){io.observe(s)});
 var wow=root.querySelector('.sati-wow');
 if(wow){root.classList.add('sati-athero');new IntersectionObserver(function(en){root.classList.toggle('sati-athero',en[0].isIntersecting)},{threshold:0.25}).observe(wow)}
+/* safety net: whatever has reached the screen is shown on every scroll, in case the observer is late or never fires */
+var tick=0;function sweep(){tick=0;var h=window.innerHeight;secs.forEach(function(s){if(!s.classList.contains('sati-seen')&&s.getBoundingClientRect().top<h)s.classList.add('sati-seen')})}
+window.addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(sweep)},{passive:true});
 /* anything still hidden after 4s on screen is shown, in case an observer never fires */
 setTimeout(function(){secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<window.innerHeight)s.classList.add('sati-seen')})},4000);
 })();

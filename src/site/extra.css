@@ -142,7 +142,10 @@ html,body{margin:0;padding:0;background:#FBF9F7}
 @keyframes sati-drift{from{transform:scale(1.12)}to{transform:scale(1)}}
 @keyframes sati-cue{0%{transform:translateY(-28px)}100%{transform:translateY(72px)}}
 /* ---------- sections arrive as you scroll ---------- */
-#sati-lp.sati-js main>section:not(.sati-wow):not(.sati-hero):not(.sati-head):not(.sati-proof)>*{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+/* Only on wide screens with a mouse. On phones the content is never hidden: a fast swipe outruns the observer and the page reads as blank. */
+@media (min-width:901px) and (hover:hover) and (pointer:fine){
+  #sati-lp.sati-js main>section:not(.sati-wow):not(.sati-hero):not(.sati-head):not(.sati-proof)>*{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+}
 #sati-lp.sati-js main>section.sati-seen>*{opacity:1;transform:none}
 #sati-lp.sati-js main>section.sati-loc>.sati-loc-img,#sati-lp.sati-js main>section.sati-loc>.sati-loc-ov,#sati-lp.sati-js main>section.sati-band>img{opacity:1;transform:none}
 #sati-lp.sati-js main>section.sati-band>img{opacity:.38}
@@ -159,7 +162,7 @@ html,body{margin:0;padding:0;background:#FBF9F7}
   #sati-lp .sati-top--over .sati-wrap{min-height:68px}
   #sati-lp .sati-top--over .sati-top-logo img{height:24px}
   #sati-lp .sati-wow-copy{padding:0 20px}
-  #sati-lp .sati-wow h1{font-size:clamp(52px,15.5vw,84px)}
+  #sati-lp .sati-wow h1{font-size:clamp(52px,15.5vw,84px);line-height:1.02}
   #sati-lp .sati-wow-cta .sati-btn{width:100%}
   #sati-lp .sati-wow-facts{grid-template-columns:1fr 1fr;gap:0 16px;margin-top:36px;padding:0 20px 28px}
   #sati-lp .sati-wow-facts div{padding:12px 0 12px}
