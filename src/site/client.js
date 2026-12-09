@@ -294,7 +294,7 @@ Array.prototype.slice.call(root.querySelectorAll('.sati-yt')).forEach(function(b
 (function(){
 var root=document.getElementById('sati-lp');if(!root||root.__satiSeen||!('IntersectionObserver' in window))return;root.__satiSeen=1;
 var secs=Array.prototype.slice.call(root.querySelectorAll('main>section'));
-var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('sati-seen');io.unobserve(e.target)}})},{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
+var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('sati-seen');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -14% 0px'});/* threshold 0: a share of the section's own height never fits a phone screen when the section is very tall (the price list) */
 root.classList.add('sati-js');
 secs.forEach(function(s){io.observe(s)});
 var wow=root.querySelector('.sati-wow');
