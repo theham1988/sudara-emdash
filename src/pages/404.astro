@@ -2,16 +2,19 @@
 import "../site/site.css";
 import "../site/extra.css";
 import { LANDINGS, MEDIA, NAV, SITE, img } from "../site/content";
+import { site } from "../site/ctx";
+
+const { tr, href, info } = site(Astro);
 
 Astro.response.status = 404;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={info.tag}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Page not found | {SITE.name}</title>
+		<title>{tr("Page not found")} | {SITE.name}</title>
 		<meta name="robots" content="noindex" />
 		<link
 			href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Cormorant+Garamond:ital@0;1&display=swap"
@@ -22,18 +25,18 @@ Astro.response.status = 404;
 		<div id="sati-lp">
 			<header class="sati-top sati-ondark">
 				<div class="sati-wrap">
-					<a class="sati-top-logo" href="/"><img src={img(MEDIA.logo, 300)} alt={SITE.name} width="120" height="26" /></a>
-					<nav class="sati-nav" aria-label="Main">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+					<a class="sati-top-logo" href={href("/")}><img src={img(MEDIA.logo, 300)} alt={SITE.name} width="120" height="26" /></a>
+					<nav class="sati-nav" aria-label={tr("Main")}>{NAV.map((n) => <a href={href(n.href)}>{tr(n.label)}</a>)}</nav>
 				</div>
 			</header>
 			<main class="sati-sec">
 				<div class="sati-wrap">
-					<h1 class="sati-h2">That page is not here</h1>
-					<p class="sati-lede">These are:</p>
+					<h1 class="sati-h2">{tr("That page is not here")}</h1>
+					<p class="sati-lede">{tr("These are:")}</p>
 					<ul class="sati-points" style="max-width:640px">
-						<li><a href="/">Sudara Residences, home</a></li>
-						{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-						{LANDINGS.map((l) => <li><a href={`/${l.slug}`}>{l.h1.split(",")[0]}</a></li>)}
+						<li><a href={href("/")}>{tr("Sudara Residences, home")}</a></li>
+						{NAV.map((n) => <li><a href={href(n.href)}>{tr(n.label)}</a></li>)}
+						{LANDINGS.map((l) => <li><a href={href(`/${l.slug}`)}>{tr(l.crumb)}</a></li>)}
 					</ul>
 				</div>
 			</main>

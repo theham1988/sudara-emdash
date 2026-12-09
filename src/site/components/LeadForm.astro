@@ -1,9 +1,11 @@
 ---
 import { thbM, type Catalogue } from "../catalogue";
+import { site } from "../ctx";
 
 /**
  * The two-step enquiry form. One per page: client.js finds it by id.
- * Field names and values match what the SATI Lead Gateway expects, so do not rename them.
+ * Field names and data-value values match what the SATI Lead Gateway expects, so do not rename or
+ * translate them. Only the visible labels are translated.
  */
 interface Props {
 	c: Catalogue;
@@ -13,6 +15,7 @@ interface Props {
 	purpose?: string;
 }
 const { c, title, note, submit, purpose = "" } = Astro.props;
+const { tr } = site(Astro);
 
 const purposes = [
 	["Living Here", "Living there"],
@@ -35,71 +38,71 @@ const timelines = ["Within 3 months", "3 to 12 months", "Just researching"];
 		<div class="sati-progress" aria-hidden="true"><span class="sati-cur"></span><span id="sati-prog2"></span></div>
 		<div id="sati-step1">
 			<div class="sati-field">
-				<span class="sati-lab" id="sati-l-purpose">What would you use it for?</span>
+				<span class="sati-lab" id="sati-l-purpose">{tr("What would you use it for?")}</span>
 				<div class="sati-pills" data-group="purpose" role="group" aria-labelledby="sati-l-purpose">
 					{
 						purposes.map(([value, label]) => (
 							<button type="button" class="sati-pill" data-value={value} aria-pressed={value === purpose ? "true" : "false"}>
-								{label}
+								{tr(label)}
 							</button>
 						))
 					}
 				</div>
 			</div>
 			<div class="sati-field">
-				<span class="sati-lab" id="sati-l-bedrooms">Bedrooms</span>
+				<span class="sati-lab" id="sati-l-bedrooms">{tr("Bedrooms")}</span>
 				<div class="sati-pills" data-group="bedrooms" role="group" aria-labelledby="sati-l-bedrooms">
 					{
 						c.byBeds.map((b) => (
 							<button type="button" class="sati-pill" data-value={String(b.beds)} aria-pressed="false">
-								{b.beds} <small>from {thbM(b.from)}</small>
+								{b.beds} <small>{tr("from THB {price}", { price: thbM(b.from) })}</small>
 							</button>
 						))
 					}
-					<button type="button" class="sati-pill" data-value="Not sure" aria-pressed="false">Not sure</button>
+					<button type="button" class="sati-pill" data-value="Not sure" aria-pressed="false">{tr("Not sure")}</button>
 				</div>
 			</div>
 			<div class="sati-field">
-				<span class="sati-lab" id="sati-l-budget">Budget</span>
+				<span class="sati-lab" id="sati-l-budget">{tr("Budget")}</span>
 				<div class="sati-pills" data-group="budget" role="group" aria-labelledby="sati-l-budget">
 					{
 						budgets.map(([value, thb]) => (
 							<button type="button" class="sati-pill" data-value={value} data-thb={thb} aria-pressed="false">
-								{value}
+								{tr(value)}
 							</button>
 						))
 					}
-					<button type="button" class="sati-pill" data-value="Prefer not to say" aria-pressed="false">Prefer not to say</button>
+					<button type="button" class="sati-pill" data-value="Prefer not to say" aria-pressed="false">{tr("Prefer not to say")}</button>
 				</div>
 			</div>
 			<div class="sati-field">
-				<span class="sati-lab" id="sati-l-timeline">When are you looking to buy?</span>
+				<span class="sati-lab" id="sati-l-timeline">{tr("When are you looking to buy?")}</span>
 				<div class="sati-pills" data-group="timeline" role="group" aria-labelledby="sati-l-timeline">
 					{
 						timelines.map((t) => (
 							<button type="button" class="sati-pill" data-value={t} aria-pressed="false">
-								{t}
+								{tr(t)}
 							</button>
 						))
 					}
 				</div>
 			</div>
-			<button type="button" class="sati-btn sati-next" id="sati-next">Continue</button>
-			<p class="sati-micro">Step 1 of 2. Next: where to send it.</p>
+			<button type="button" class="sati-btn sati-next" id="sati-next">{tr("Continue")}</button>
+			<p class="sati-micro">{tr("Step 1 of 2. Next: where to send it.")}</p>
 		</div>
 		<div id="sati-step2" hidden>
 			<div class="sati-field">
-				<label class="sati-lab" for="sati-f-name">Full name</label>
+				<label class="sati-lab" for="sati-f-name">{tr("Full name")}</label>
 				<input class="sati-in" id="sati-f-name" name="name" type="text" autocomplete="name" required />
 			</div>
 			<div class="sati-field">
-				<label class="sati-lab" for="sati-f-email">Email</label>
+				<label class="sati-lab" for="sati-f-email">{tr("Email")}</label>
 				<input class="sati-in" id="sati-f-email" name="email" type="email" autocomplete="email" required />
 			</div>
 			<div class="sati-field">
-				<label class="sati-lab" for="sati-f-phone">Phone</label>
+				<label class="sati-lab" for="sati-f-phone">{tr("Phone")}</label>
 				<div class="sati-phone">
-					<select class="sati-in" id="sati-f-code" aria-label="Country code"></select>
+					<select class="sati-in" id="sati-f-code" aria-label={tr("Country code")}></select>
 					<input class="sati-in" id="sati-f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required />
 				</div>
 			</div>
@@ -116,12 +119,12 @@ const timelines = ["Within 3 months", "3 to 12 months", "Just researching"];
 				>
 			</div>
 			<label class="sati-consent"
-				><input type="checkbox" id="sati-f-consent" required /><span>I agree to be contacted about Sudara Phuket.</span></label
+				><input type="checkbox" id="sati-f-consent" required /><span>{tr("I agree to be contacted about Sudara Phuket.")}</span></label
 			>
 			<button type="submit" class="sati-btn sati-submit"><span>{submit}</span></button>
 			<p class="sati-micro">
-				Your details are used only to answer this enquiry.
-				<button type="button" class="sati-back" id="sati-back">Back to step 1</button>
+				{tr("Your details are used only to answer this enquiry.")}
+				<button type="button" class="sati-back" id="sati-back">{tr("Back to step 1")}</button>
 			</p>
 		</div>
 	</form>

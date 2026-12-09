@@ -6,9 +6,11 @@ interface Props {
 	items: { q: string; a: string; lead?: boolean }[];
 }
 const { title, note, items } = Astro.props;
+// The first sentence ends at the first full stop: ". " in most languages, "。" in Chinese.
+// Where a translation has neither (Thai), the answer is shown without a bold lead.
 const split = (a: string) => {
-	const i = a.indexOf(". ");
-	return i === -1 ? [a, ""] : [a.slice(0, i + 1), a.slice(i + 1)];
+	const m = a.match(/^(.*?(?:.(?=s)|。))(.+)$/s);
+	return m ? [m[1], m[2]] : ["", a];
 };
 ---
 
@@ -24,7 +26,7 @@ const split = (a: string) => {
 					items.map((f, i) => (
 						<details open={i === 0}>
 							<summary>{f.q}</summary>
-							{f.lead ? (
+							{f.lead && split(f.a)[0] ? (
 								<p>
 									<b>{split(f.a)[0]}</b>
 									{split(f.a)[1]}

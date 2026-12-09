@@ -1,6 +1,7 @@
 ---
 import { extras, thb, thbM, type Catalogue } from "../catalogue";
 import { SITE } from "../content";
+import { site } from "../ctx";
 
 /**
  * The leasehold argument in three parts, each worked out from the live price list:
@@ -11,7 +12,8 @@ interface Props {
 	part: "compare" | "saving" | "costs";
 }
 const { c, part } = Astro.props;
-const bedName = (n: number) => ["", "One bedroom", "Two bedrooms", "Three bedrooms"][n];
+const { tr, href } = site(Astro);
+const bedName = (n: number) => tr(["", "One bedroom", "Two bedrooms", "Three bedrooms"][n] ?? "Three bedrooms");
 
 // Saving against the freehold price, on the least expensive residence of each size.
 const savings = c.byBeds
@@ -24,161 +26,168 @@ const egX = eg ? extras(eg.cheapest, c) : null;
 const egKit = eg ? eg.cheapest.furniture + eg.cheapest.houseware : 0;
 const egLeft = eg && egX ? eg.saving - egX.once - egKit : 0;
 const egYears = egX && egLeft > 0 ? Math.floor(egLeft / egX.camYearly) : 0;
+
+// [what, freehold, leasehold in bold, rest of the leasehold cell]
+const rows = [
+	[
+		"Open to foreign buyers now",
+		tr("No. Foreign freehold is capped at 49% of the building and that share is taken"),
+		tr("Yes."),
+		tr("{n} residences", { n: c.available.length }),
+	],
+	["How long", tr("No end date"), tr("30 years, renewable for 30 more"), ""],
+	["Registered at the Land Office", tr("Yes"), tr("Yes"), tr(", in your own name")],
+	["Can be sold or transferred", tr("Yes"), tr("Yes"), tr(", with a 1.1% transfer fee")],
+	["The residence, the estate, the management", tr("The same"), tr("The same"), ""],
+	["Rental programme and owner stays", tr("The same"), tr("The same"), ""],
+];
 ---
 
 {
 	part === "compare" && (
-	<section class="sati-sec" id="sati-compare">
-		<div class="sati-wrap">
-			<div class="sati-ledger-head">
-				<h2 class="sati-h2">Freehold and leasehold at Sudara, side by side</h2>
-				<p class="sati-lede">
-					Leasehold is a different way to hold the same home. Nothing about the residence, the estate or who runs it
-					changes.
-				</p>
-			</div>
-			<table class="sati-table">
-				<thead>
-					<tr>
-						<th scope="col"><span class="sati-hp">What</span></th>
-						<th scope="col">Freehold</th>
-						<th scope="col" class="sati-win">Leasehold</th>
-					</tr>
-				</thead>
-				<tbody>
-					{
-						eg && (
+		<section class="sati-sec" id="sati-compare">
+			<div class="sati-wrap">
+				<div class="sati-ledger-head">
+					<h2 class="sati-h2">{tr("Freehold and leasehold at Sudara, side by side")}</h2>
+					<p class="sati-lede">
+						{tr(
+							"Leasehold is a different way to hold the same home. Nothing about the residence, the estate or who runs it changes.",
+						)}
+					</p>
+				</div>
+				<table class="sati-table">
+					<thead>
+						<tr>
+							<th scope="col">
+								<span class="sati-hp">{tr("What")}</span>
+							</th>
+							<th scope="col">{tr("Freehold")}</th>
+							<th scope="col" class="sati-win">
+								{tr("Leasehold")}
+							</th>
+						</tr>
+					</thead>
+					<tbody>
+						{eg && (
 							<tr>
-								<th scope="row">Price of the same one-bedroom</th>
+								<th scope="row">{tr("Price of the same one-bedroom")}</th>
 								<td class="sati-num">THB {thb(eg.fromFreehold as number)}</td>
 								<td class="sati-win sati-num">
-									<b>THB {thb(eg.from)}</b>, {c.discountPct}% less
+									<b>THB {thb(eg.from)}</b>
+									{tr(", {pct}% less", { pct: c.discountPct })}
 								</td>
 							</tr>
-						)
-					}
-					<tr>
-						<th scope="row">Open to foreign buyers now</th>
-						<td>No. Foreign freehold is capped at 49% of the building and that share is taken</td>
-						<td class="sati-win"><b>Yes.</b> {c.available.length} residences</td>
-					</tr>
-					<tr>
-						<th scope="row">How long</th>
-						<td>No end date</td>
-						<td class="sati-win"><b>30 years, renewable for 30 more</b></td>
-					</tr>
-					<tr>
-						<th scope="row">Registered at the Land Office</th>
-						<td>Yes</td>
-						<td class="sati-win"><b>Yes</b>, in your own name</td>
-					</tr>
-					<tr>
-						<th scope="row">Can be sold or transferred</th>
-						<td>Yes</td>
-						<td class="sati-win"><b>Yes</b>, with a 1.1% transfer fee</td>
-					</tr>
-					<tr>
-						<th scope="row">The residence, the estate, the management</th>
-						<td>The same</td>
-						<td class="sati-win"><b>The same</b></td>
-					</tr>
-					<tr>
-						<th scope="row">Rental programme and owner stays</th>
-						<td>The same</td>
-						<td class="sati-win"><b>The same</b></td>
-					</tr>
-				</tbody>
-			</table>
-		</div>
-	</section>
+						)}
+						{rows.map(([what, freehold, bold, rest]) => (
+							<tr>
+								<th scope="row">{tr(what)}</th>
+								<td>{freehold}</td>
+								<td class="sati-win">
+									<b>{bold}</b>
+									{rest && (rest.startsWith(",") ? rest : ` ${rest}`)}
+								</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</section>
 	)
 }
 
 {
 	part === "saving" && (
-	<section class="sati-sec sati-estate" id="sati-saving">
-		<div class="sati-wrap">
-			<h2 class="sati-h2">What {c.discountPct}% comes to in baht</h2>
-			<p class="sati-lede">
-				The saving against the freehold price, on the least expensive residence of each size still available.
-			</p>
-			<ul class="sati-save">
-				{
-					savings.map((s) => (
+		<section class="sati-sec sati-estate" id="sati-saving">
+			<div class="sati-wrap">
+				<h2 class="sati-h2">{tr("What {pct}% comes to in baht", { pct: c.discountPct })}</h2>
+				<p class="sati-lede">
+					{tr("The saving against the freehold price, on the least expensive residence of each size still available.")}
+				</p>
+				<ul class="sati-save">
+					{savings.map((s) => (
 						<li>
-							<h3>{bedName(s.beds)}, {s.cheapest.sqm} sqm</h3>
+							<h3>
+								{bedName(s.beds)}, {tr("{a} sqm", { a: s.cheapest.sqm })}
+							</h3>
 							<p class="sati-amt sati-num">THB {thbM(s.saving)}</p>
 							<p class="sati-num">
-								Leasehold THB {thb(s.from)}, against THB {thb(s.fromFreehold as number)} freehold.
+								{tr("Leasehold THB {leasehold}, against THB {freehold} freehold.", {
+									leasehold: thb(s.from),
+									freehold: thb(s.fromFreehold as number),
+								})}
 							</p>
 						</li>
-					))
-				}
-			</ul>
-			{
-				eg && egX && egYears > 0 && (
+					))}
+				</ul>
+				{eg && egX && egYears > 0 && (
 					<p class="sati-note" style="font-size:17px;margin-top:40px;color:var(--ink)">
-						On that one-bedroom, the saving of THB {thb(eg.saving)} pays for lease registration (THB{" "}
-						{thb(egX.registration)}), the sinking fund (THB {thb(egX.sinkingFund)}) and the furniture and houseware
-						packages (THB {thb(egKit)}), and still leaves about {egYears} years of common area fees at today's rate.
+						{tr(
+							"On that one-bedroom, the saving of THB {saving} pays for lease registration (THB {registration}), the sinking fund (THB {sinking}) and the furniture and houseware packages (THB {kit}), and still leaves about {years} years of common area fees at today's rate.",
+							{
+								saving: thb(eg.saving),
+								registration: thb(egX.registration),
+								sinking: thb(egX.sinkingFund),
+								kit: thb(egKit),
+								years: egYears,
+							},
+						)}
 					</p>
-				)
-			}
-		</div>
-	</section>
+				)}
+			</div>
+		</section>
 	)
 }
 
 {
 	part === "costs" && eg && egX && (
-			<section class="sati-sec sati-calc" id="sati-costs">
-				<div class="sati-wrap">
-					<div class="sati-calc-grid">
-						<div>
-							<h2 class="sati-h2">The cost of holding it, worked out</h2>
-							<p class="sati-lede">
-								For residence {eg.cheapest.code}, a {eg.cheapest.sqm} sqm one-bedroom.
-								<a href="/pricing#sati-costs">See the same for any residence</a>.
-							</p>
-						</div>
-						<div>
-							<table class="sati-table sati-num">
-								<tbody>
-									<tr>
-										<th scope="row">Leasehold price</th>
-										<td>{c.discountPct}% below the freehold price</td>
-										<td class="sati-r">THB {thb(eg.from)}</td>
-									</tr>
-									<tr>
-										<th scope="row">Lease registration and stamp duty</th>
-										<td>1.1% of the price, once</td>
-										<td class="sati-r">THB {thb(egX.registration)}</td>
-									</tr>
-									<tr>
-										<th scope="row">Sinking fund</th>
-										<td>THB {thb(c.sinking)} per sqm, once</td>
-										<td class="sati-r">THB {thb(egX.sinkingFund)}</td>
-									</tr>
-									<tr>
-										<th scope="row">Common area fee</th>
-										<td>THB {c.cam} per sqm a month, billed yearly</td>
-										<td class="sati-r">THB {thb(egX.camYearly)} a year</td>
-									</tr>
-								</tbody>
-								<tfoot>
-									<tr>
-										<td colspan="2">Paid once, on top of the price</td>
-										<td class="sati-r">THB {thb(egX.once)}</td>
-									</tr>
-								</tfoot>
-							</table>
-							<p class="sati-note">
-								The common area fee follows actual running costs and may change. Fees and taxes as at{" "}
-								{SITE.factsAsAt}.
-							</p>
-						</div>
+		<section class="sati-sec sati-calc" id="sati-costs">
+			<div class="sati-wrap">
+				<div class="sati-calc-grid">
+					<div>
+						<h2 class="sati-h2">{tr("The cost of holding it, worked out")}</h2>
+						<p class="sati-lede">
+							{tr("For residence {code}, a {sqm} sqm one-bedroom.", { code: eg.cheapest.code, sqm: eg.cheapest.sqm })}{" "}
+							<a href={href("/pricing#sati-costs")}>{tr("See the same for any residence")}</a>.
+						</p>
+					</div>
+					<div>
+						<table class="sati-table sati-num">
+							<tbody>
+								<tr>
+									<th scope="row">{tr("Leasehold price")}</th>
+									<td>{tr("{pct}% below the freehold price", { pct: c.discountPct })}</td>
+									<td class="sati-r">THB {thb(eg.from)}</td>
+								</tr>
+								<tr>
+									<th scope="row">{tr("Lease registration and stamp duty")}</th>
+									<td>{tr("1.1% of the price, once")}</td>
+									<td class="sati-r">THB {thb(egX.registration)}</td>
+								</tr>
+								<tr>
+									<th scope="row">{tr("Sinking fund")}</th>
+									<td>{tr("THB {amount} per sqm, once", { amount: thb(c.sinking) })}</td>
+									<td class="sati-r">THB {thb(egX.sinkingFund)}</td>
+								</tr>
+								<tr>
+									<th scope="row">{tr("Common area fee")}</th>
+									<td>{tr("THB {amount} per sqm a month, billed yearly", { amount: c.cam })}</td>
+									<td class="sati-r">{tr("THB {amount} a year", { amount: thb(egX.camYearly) })}</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<td colspan="2">{tr("Paid once, on top of the price")}</td>
+									<td class="sati-r">THB {thb(egX.once)}</td>
+								</tr>
+							</tfoot>
+						</table>
+						<p class="sati-note">
+							{tr("The common area fee follows actual running costs and may change.")}{" "}
+							{tr("Fees and taxes as at {date}.", { date: tr(SITE.factsAsAt) })}
+						</p>
 					</div>
 				</div>
-			</section>
+			</div>
+		</section>
 	)
 }

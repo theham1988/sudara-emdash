@@ -1,6 +1,7 @@
 ---
 import { MEDIA, PROOF, SITE, img } from "../content";
 import { thbM, type Catalogue } from "../catalogue";
+import { site } from "../ctx";
 
 /**
  * The home page opening: the estate film fills the screen, the header floats over it, and the
@@ -12,6 +13,7 @@ interface Props {
 	cta: string;
 }
 const { c, cta } = Astro.props;
+const { tr, href } = site(Astro);
 ---
 
 <section class="sati-wow sati-ondark">
@@ -29,27 +31,27 @@ const { c, cta } = Astro.props;
 		<div class="sati-wow-ov"></div>
 	</div>
 	<div class="sati-wow-copy">
-		<p class="sati-wow-eyebrow">Bangtao Beach, Phuket</p>
-		<h1>Five hundred metres <em>from the sea</em></h1>
-		<p class="sati-wow-sub">One to three bedroom residences by Dr. Allan Zeman, looked after by the team behind Andara. {c.available.length} remain.</p>
+		<p class="sati-wow-eyebrow">{tr("Bangtao Beach, Phuket")}</p>
+		<h1>{tr("Five hundred metres")} <em>{tr("from the sea")}</em></h1>
+		<p class="sati-wow-sub">{tr("One to three bedroom residences by Dr. Allan Zeman, looked after by the team behind Andara. {n} remain.", { n: c.available.length })}</p>
 		<div class="sati-wow-cta">
 			<button type="button" class="sati-btn sati-btn--light" data-scroll data-pos="hero">{cta}</button>
-			<a class="sati-wow-link" href="/pricing">See live prices</a>
+			<a class="sati-wow-link" href={href("/pricing")}>{tr("See live prices")}</a>
 		</div>
 	</div>
 	<dl class="sati-wow-facts">
-		<div><dt>Leasehold from</dt><dd>THB {thbM(c.from)}</dd></div>
-		<div><dt>Residences left</dt><dd>{c.available.length} of {c.total}</dd></div>
-		<div><dt>Below freehold price</dt><dd>{c.discountPct}%</dd></div>
-		<div><dt>Handover</dt><dd>{SITE.handover}</dd></div>
+		<div><dt>{tr("Leasehold from")}</dt><dd>THB {thbM(c.from)}</dd></div>
+		<div><dt>{tr("Residences left")}</dt><dd>{tr("{n} of {total}", { n: c.available.length, total: c.total })}</dd></div>
+		<div><dt>{tr("Below freehold price")}</dt><dd>{c.discountPct}%</dd></div>
+		<div><dt>{tr("Handover")}</dt><dd>{SITE.handover}</dd></div>
 	</dl>
-	<a class="sati-wow-scroll" href="#sati-intro" aria-label="Scroll down"><span></span></a>
+	<a class="sati-wow-scroll" href="#sati-intro" aria-label={tr("Scroll down")}><span></span></a>
 </section>
 
 <section class="sati-proof">
 	<div class="sati-wrap">
 		<ul>
-			{PROOF.map(([strong, rest]) => <li><b>{strong}</b>, {rest}</li>)}
+			{PROOF.map(([strong, rest]) => <li><b>{tr(strong)}</b>, {tr(rest)}</li>)}
 		</ul>
 	</div>
 </section>

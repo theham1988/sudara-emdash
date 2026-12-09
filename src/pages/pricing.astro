@@ -6,51 +6,65 @@ import LeadForm from "../site/components/LeadForm.astro";
 import Section from "../site/components/Section.astro";
 import { extras, fill, getCatalogue, longDate, thb, thbM } from "../site/catalogue";
 import { FAQS, SITE } from "../site/content";
+import { site } from "../site/ctx";
+import { CURRENCIES } from "../site/fx";
 
 // Every residence still available, read from Sudara's live price list on each request.
 const c = await getCatalogue();
-const t = (s: string) => fill(s, c);
+const { tr, href, info, lang } = site(Astro);
+// Translate first, then fill in the live figures.
+const t = (s: string) => fill(tr(s), c);
 const faqKeys = ["costs", "freehold", "reserve", "furnished", "finance", "remote"] as const;
-const faqs = faqKeys.map((k) => ({ ...FAQS[k], a: t(FAQS[k].a) }));
-const floorName = (f: string) => (f === "Ground" ? "ground floor" : `${f} floor`);
-const bedLabel = (n: number) => `${n} bedroom${n > 1 ? "s" : ""}`;
+const faqs = faqKeys.map((k) => ({ ...FAQS[k], q: tr(FAQS[k].q), a: t(FAQS[k].a) }));
+const position = (block: string, f: string) =>
+	f === "Ground"
+		? tr("Block {block}, ground floor", { block })
+		: lang === "en"
+			? `Block ${block}, ${f} floor`
+			: tr("Block {block}, floor {n}", { block, n: parseInt(f, 10) });
+const bedLabel = (n: number) => tr(["", "1 bedroom", "2 bedrooms", "3 bedrooms"][n] ?? "3 bedrooms");
+const sqm = (n: number) => tr("{a} sqm", { a: n });
 const first = c.available[0];
 const firstX = extras(first, c);
-const CTA = "Get the floor plans";
-const SUBMIT = "Send me the floor plans";
+const CTA = tr("Get the floor plans");
+const SUBMIT = tr("Send me the floor plans");
 ---
 
 <Layout
-	title="Sudara Phuket Price List | Every Residence Available"
+	title={tr("Sudara Phuket Price List | Every Residence Available")}
 	description={t(
 		"Live prices for the {n} residences still available at Sudara Phuket: size, floor, leasehold price and every cost on top. From THB {from}.",
 	)}
 	path="/pricing"
 	variant="pricing"
 	submit={SUBMIT}
-	success="Your floor plans are on their way. A Sudara advisor will contact you shortly."
+	success={tr("Your floor plans are on their way. A Sudara advisor will contact you shortly.")}
 	cta={CTA}
-	crumb="Price list"
+	crumb={tr("Price list")}
 	faqs={faqs}
 >
 	<section class="sati-head sati-ondark">
 		<div class="sati-wrap">
-			<p class="sati-crumb"><a href="/">Sudara Residences</a> / Price list</p>
-			<h1>Sudara price list: every residence still available</h1>
+			<p class="sati-crumb"><a href={href("/")}>Sudara Residences</a> / {tr("Price list")}</p>
+			<h1>{tr("Sudara price list: every residence still available")}</h1>
 			<p class="sati-lede">
-				{c.available.length} of {c.total} residences are left. The prices below are leasehold, {c.discountPct}% under
-				the freehold price of the same residence, and come straight from Sudara's live price list{
-					c.live ? "" : ` as it stood on ${longDate(c.asOf)}`
-				}.
+				{
+					tr(
+						c.live
+							? "{n} of {total} residences are left. The prices below are leasehold, {pct}% under the freehold price of the same residence, and come straight from Sudara's live price list."
+							: "{n} of {total} residences are left. The prices below are leasehold, {pct}% under the freehold price of the same residence, and come straight from Sudara's live price list as it stood on {date}.",
+						{ n: c.available.length, total: c.total, pct: c.discountPct, date: longDate(c.asOf, info.locale) },
+					)
+				}
 			</p>
 			<dl class="sati-facts">
 				{
 					c.byBeds.map((b) => (
 						<div>
 							<dt>
-								{bedLabel(b.beds)}, {b.count} left
+								{bedLabel(b.beds)}, {tr("{n} left", { n: b.count })}
 							</dt>
-							<dd>from THB {thbM(b.from)}</dd>
+							<dd>{tr("from THB {price}", { price: thbM(b.from) })}</dd>
 						</div>
 					))
 				}
@@ -60,14 +74,13 @@ const SUBMIT = "Send me the floor plans";
 
 	<section class="sati-sec" id="sati-list">
 		<div class="sati-wrap">
-			<h2 class="sati-h2">Choose a residence</h2>
+			<h2 class="sati-h2">{tr("Choose a residence")}</h2>
 			<p class="sati-lede">
-				Ask for the floor plan of any residence and an advisor sends it with the payment plan. Nothing is reserved
-				until you sign.
+				{tr("Ask for the floor plan of any residence and an advisor sends it with the payment plan. Nothing is reserved until you sign.")}
 			</p>
 			<div class="sati-tools">
-				<div class="sati-pills" id="sati-filter" role="group" aria-label="Filter by bedrooms">
-					<button type="button" class="sati-pill" data-beds="all" aria-pressed="true">All {c.available.length}</button>
+				<div class="sati-pills" id="sati-filter" role="group" aria-label={tr("Filter by bedrooms")}>
+					<button type="button" class="sati-pill" data-beds="all" aria-pressed="true">{tr("All {n}", { n: c.available.length })}</button>
 					{
 						c.byBeds.map((b) => (
 							<button type="button" class="sati-pill" data-beds={String(b.beds)} aria-pressed="false">
@@ -76,24 +89,22 @@ const SUBMIT = "Send me the floor plans";
 						))
 					}
 				</div>
-				<label
-					>Show prices also in
-					<select id="sati-cur" aria-label="Second currency">
-						<option value="">THB only</option>
-						<option>USD</option><option>EUR</option><option>GBP</option><option>AUD</option><option>SGD</option>
-						<option>HKD</option><option>CNY</option><option>CHF</option><option>CAD</option>
+				<label data-nofx
+					>{tr("Show prices also in")}
+					<select data-cur-select aria-label={tr("Show prices also in")}>
+						{CURRENCIES.map((code) => <option value={code}>{code === "THB" ? tr("THB only") : code}</option>)}
 					</select>
 				</label>
 			</div>
 			<table class="sati-units">
 				<thead>
 					<tr>
-						<th scope="col">Residence</th>
-						<th scope="col">Home</th>
-						<th scope="col">Position</th>
-						<th scope="col">Leasehold price</th>
-						<th scope="col">Freehold price</th>
-						<th scope="col"><span class="sati-hp">Action</span></th>
+						<th scope="col">{tr("Residence")}</th>
+						<th scope="col">{tr("Home##column of the price table: the type of residence")}</th>
+						<th scope="col">{tr("Position")}</th>
+						<th scope="col">{tr("Leasehold price")}</th>
+						<th scope="col">{tr("Freehold price")}</th>
+						<th scope="col"><span class="sati-hp">{tr("Action")}</span></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -104,7 +115,7 @@ const SUBMIT = "Send me the floor plans";
 								<tr
 									data-code={u.code}
 									data-beds={String(u.beds)}
-									data-label={`${u.code}, ${bedLabel(u.beds)}, ${u.sqm} sqm`}
+									data-label={`${u.code}, ${bedLabel(u.beds)}, ${sqm(u.sqm)}`}
 									data-price={u.leasehold}
 									data-reg={x.registration}
 									data-sink={x.sinkingFund}
@@ -114,20 +125,19 @@ const SUBMIT = "Send me the floor plans";
 								>
 									<td class="sati-code">{u.code}</td>
 									<td>
-										{bedLabel(u.beds)}, <span class="sati-num">{u.sqm} sqm</span>
-										<span class="sati-fx2">{u.type}</span>
+										{bedLabel(u.beds)}, <span class="sati-num">{sqm(u.sqm)}</span>
+										<span class="sati-fx2">{tr(u.type)}</span>
 									</td>
 									<td>
-										Block {u.block}, {floorName(u.floor)}
+										{position(u.block, u.floor)}
 									</td>
-									<td class="sati-lh sati-num" data-thb={u.leasehold}>
+									<td class="sati-lh sati-num">
 										THB {thb(u.leasehold)}
-										<span class="sati-fx2" data-fx />
 									</td>
-									<td class="sati-num">{u.freehold ? <span class="sati-strike">THB {thb(u.freehold)}</span> : ""}</td>
+									<td class="sati-num" data-nofx>{u.freehold ? <span class="sati-strike">THB {thb(u.freehold)}</span> : ""}</td>
 									<td>
 										<button type="button" class="sati-row-cta" data-unit={u.code} data-beds={String(u.beds)}>
-											Request floor plan
+											{tr("Request floor plan")}
 										</button>
 									</td>
 								</tr>
@@ -137,9 +147,7 @@ const SUBMIT = "Send me the floor plans";
 				</tbody>
 			</table>
 			<p class="sati-note">
-				The freehold price is shown for comparison only: the foreign freehold allocation is taken. Prices are in
-				Thai baht. Other currencies are converted at the day's reference rate as a guide and are not a quote.
-				Prices and availability change as residences sell.
+				{tr("The freehold price is shown for comparison only: the foreign freehold allocation is taken. Prices are in Thai baht. Other currencies are converted at the day's reference rate as a guide and are not a quote. Prices and availability change as residences sell.")}
 			</p>
 		</div>
 	</section>
@@ -148,15 +156,15 @@ const SUBMIT = "Send me the floor plans";
 		<div class="sati-wrap">
 			<div class="sati-calc-grid">
 				<div>
-					<h2 class="sati-h2">What you pay on top of the price</h2>
+					<h2 class="sati-h2">{tr("What you pay on top of the price")}</h2>
 					<p class="sati-lede">
-						Three charges come with the residence itself. Pick one to see them in baht.
+						{tr("Three charges come with the residence itself. Pick one to see what they come to.")}
 					</p>
-					<select id="sati-pick" aria-label="Residence">
+					<select id="sati-pick" aria-label={tr("Residence")}>
 						{
 							c.available.map((u) => (
 								<option value={u.code}>
-									{u.code}, {bedLabel(u.beds)}, {u.sqm} sqm
+									{u.code}, {bedLabel(u.beds)}, {sqm(u.sqm)}
 								</option>
 							))
 						}
@@ -166,42 +174,43 @@ const SUBMIT = "Send me the floor plans";
 					<table class="sati-table sati-num">
 						<tbody>
 							<tr>
-								<th scope="row">Leasehold price</th>
-								<td>The residence, with built-in wardrobes, cabinets and kitchen</td>
+								<th scope="row">{tr("Leasehold price")}</th>
+								<td>{tr("The residence, with built-in wardrobes, cabinets and kitchen")}</td>
 								<td class="sati-r" id="sati-c-price">THB {thb(first.leasehold)}</td>
 							</tr>
 							<tr>
-								<th scope="row">Lease registration and stamp duty</th>
-								<td>1.1% of the price, once, at registration</td>
+								<th scope="row">{tr("Lease registration and stamp duty")}</th>
+								<td>{tr("1.1% of the price, once, at registration")}</td>
 								<td class="sati-r" id="sati-c-reg">THB {thb(firstX.registration)}</td>
 							</tr>
 							<tr>
-								<th scope="row">Sinking fund</th>
-								<td>THB {thb(c.sinking)} per sqm, once</td>
+								<th scope="row">{tr("Sinking fund")}</th>
+								<td>{tr("THB {amount} per sqm, once", { amount: thb(c.sinking) })}</td>
 								<td class="sati-r" id="sati-c-sink">THB {thb(firstX.sinkingFund)}</td>
 							</tr>
 							<tr>
-								<th scope="row">Common area fee</th>
-								<td>THB {c.cam} per sqm a month, billed yearly</td>
-								<td class="sati-r"><span id="sati-c-cam">THB {thb(firstX.camYearly)}</span> a year</td>
+								<th scope="row">{tr("Common area fee")}</th>
+								<td>{tr("THB {amount} per sqm a month, billed yearly", { amount: c.cam })}</td>
+								<td class="sati-r" id="sati-c-cam" data-tpl={tr("THB {amount} a year")}>{tr("THB {amount} a year", { amount: thb(firstX.camYearly) })}</td>
 							</tr>
 							<tr>
-								<th scope="row">Furniture and houseware</th>
-								<td>Optional. Needed only if you join Sudara Rentals</td>
+								<th scope="row">{tr("Furniture and houseware")}</th>
+								<td>{tr("Optional. Needed only if you join Sudara Rentals")}</td>
 								<td class="sati-r" id="sati-c-furn">THB {thb(first.furniture + first.houseware)}</td>
 							</tr>
 						</tbody>
 						<tfoot>
 							<tr>
-								<td colspan="2">Paid once, on top of the price</td>
+								<td colspan="2">{tr("Paid once, on top of the price")}</td>
 								<td class="sati-r" id="sati-c-once">THB {thb(firstX.once)}</td>
 							</tr>
 						</tfoot>
 					</table>
 					<p class="sati-note">
-						To reserve you pay THB {thb(c.reservation)}, which is credited to your price. The common area fee follows
-						actual running costs and may change. Optional in-residence management starts at about THB 5,500 a month.
-						Fees and taxes as at {SITE.factsAsAt}.
+						{tr("To reserve you pay THB {amount}, which is credited to your price.", { amount: thb(c.reservation) })}{" "}
+						{tr("The common area fee follows actual running costs and may change.")}{" "}
+						{tr("Optional in-residence management starts at about THB 5,500 a month.")}{" "}
+						{tr("Fees and taxes as at {date}.", { date: tr(SITE.factsAsAt) })}
 					</p>
 				</div>
 			</div>
@@ -212,15 +221,15 @@ const SUBMIT = "Send me the floor plans";
 		<div class="sati-wrap">
 			<div class="sati-formsec-grid">
 				<div>
-					<h2 class="sati-h2">Get the floor plans and the payment plan</h2>
-					<p class="sati-lede">Tell us what you are looking for and a Sudara advisor replies by email.</p>
+					<h2 class="sati-h2">{tr("Get the floor plans and the payment plan")}</h2>
+					<p class="sati-lede">{tr("Tell us what you are looking for and a Sudara advisor replies by email.")}</p>
 					<ul class="sati-points">
-						<li><b>Floor plans.</b> For the residences that match what you ask for.</li>
-						<li><b>The payment schedule.</b> 35% on signing, and 45% only at completion and handover.</li>
-						<li><b>A live video tour.</b> An advisor walks you through the residence on a call, if you want one.</li>
+						<li><b>{tr("Floor plans.")}</b> {tr("For the residences that match what you ask for.")}</li>
+						<li><b>{tr("The payment schedule.")}</b> {tr("35% on signing, and 45% only at completion and handover.")}</li>
+						<li><b>{tr("A live video tour.")}</b> {tr("An advisor walks you through the residence on a call, if you want one.")}</li>
 					</ul>
 				</div>
-				<LeadForm c={c} title={CTA} note="Floor plans, prices and the payment plan, sent by email." submit={SUBMIT} />
+				<LeadForm c={c} title={CTA} note={tr("Floor plans, prices and the payment plan, sent by email.")} submit={SUBMIT} />
 			</div>
 		</div>
 	</section>
@@ -228,15 +237,15 @@ const SUBMIT = "Send me the floor plans";
 	<Section id="own" c={c} cta={CTA} />
 	<Section id="buy" c={c} cta={CTA} />
 	<Faq
-		title="Questions about price"
-		note={`Fees, taxes and dates as at ${SITE.factsAsAt}. Your agreements set the final terms.`}
+		title={tr("Questions about price")}
+		note={`${tr("Fees, taxes and dates as at {date}.", { date: tr(SITE.factsAsAt) })} ${tr("Your agreements set the final terms.")}`}
 		items={faqs}
 	/>
-	<Band title="Ask for the floor plan of the residence you like" cta={CTA} />
+	<Band title={tr("Ask for the floor plan of the residence you like")} cta={CTA} />
 </Layout>
 
 <script>
-	// Price list: bedroom filter, optional second currency, and the cost breakdown per residence.
+	// Price list: bedroom filter and the cost breakdown per residence. Currency conversion is in client.js.
 	const root = document.getElementById("sati-lp")!;
 	const rows = Array.from(root.querySelectorAll<HTMLTableRowElement>(".sati-units tbody tr"));
 	const money = (n: number) => "THB " + Math.round(n).toLocaleString("en-US");
@@ -254,7 +263,11 @@ const SUBMIT = "Send me the floor plans";
 
 	// cost breakdown
 	const pick = root.querySelector<HTMLSelectElement>("#sati-pick")!;
-	const set = (id: string, v: string) => (root.querySelector("#" + id)!.textContent = v);
+	const set = (id: string, v: string) => {
+		const el = root.querySelector<HTMLElement>("#" + id)!;
+		el.textContent = el.dataset.tpl ? el.dataset.tpl.replace("THB {amount}", v) : v;
+	};
+	const costs = root.querySelector<HTMLElement>("#sati-costs")!;
 	function show(code: string) {
 		const r = rows.find((x) => x.dataset.code === code);
 		if (!r) return;
@@ -267,6 +280,8 @@ const SUBMIT = "Send me the floor plans";
 		set("sati-c-once", money(+d.reg! + +d.sink!));
 		rows.forEach((x) => x.classList.toggle("sati-sel", x === r));
 		pick.value = code;
+		// the figures were rewritten in baht: add the visitor's currency again (client.js)
+		(window as any).satiFx?.refresh(costs);
 	}
 	pick.addEventListener("change", () => {
 		show(pick.value);
@@ -275,29 +290,4 @@ const SUBMIT = "Send me the floor plans";
 	// asking for a floor plan also selects that residence in the breakdown
 	rows.forEach((r) => r.querySelector("[data-unit]")!.addEventListener("click", () => show(r.dataset.code!)));
 
-	// second currency, as a guide only
-	const cur = root.querySelector<HTMLSelectElement>("#sati-cur")!;
-	let rates: Record<string, number> | null = null;
-	async function convert() {
-		const code = cur.value;
-		const cells = root.querySelectorAll<HTMLElement>("[data-thb]");
-		if (!code) return cells.forEach((c) => (c.querySelector("[data-fx]")!.textContent = ""));
-		try {
-			if (!rates) {
-				const res = await fetch("https://api.frankfurter.dev/v1/latest?base=THB");
-				rates = (await res.json()).rates;
-			}
-			const rate = rates![code];
-			if (!rate) return;
-			cells.forEach((c) => {
-				const v = +c.dataset.thb! * rate;
-				c.querySelector("[data-fx]")!.textContent =
-					"about " + new Intl.NumberFormat("en-US", { style: "currency", currency: code, maximumFractionDigits: 0 }).format(Math.round(v / 100) * 100);
-			});
-			push({ event: "price_currency", currency: code });
-		} catch {
-			cur.value = "";
-		}
-	}
-	cur.addEventListener("change", convert);
 </script>

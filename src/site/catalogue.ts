@@ -177,8 +177,8 @@ export const thbM = (n: number) => `${(n / 1e6).toFixed(2)}M`;
 /** 12139628 -> "12,139,628" */
 export const thb = (n: number) => Math.round(n).toLocaleString("en-US");
 /** "2026-12-09" -> "9 December 2026" */
-export const longDate = (iso: string) =>
-	new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+export const longDate = (iso: string, locale = "en-GB") =>
+	new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale, {
 		day: "numeric",
 		month: "long",
 		year: "numeric",

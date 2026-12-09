@@ -1,12 +1,14 @@
 ---
 import { MEDIA, img } from "../content";
 import { thbM, type Catalogue } from "../catalogue";
+import { site } from "../ctx";
 
 /** The residences still available, one tall photograph per size, with live count and starting price. */
 interface Props {
 	c: Catalogue;
 }
 const { c } = Astro.props;
+const { tr, href } = site(Astro);
 const look: Record<number, { name: string; image: string }> = {
 	1: { name: "One bedroom", image: MEDIA.master },
 	2: { name: "Two bedrooms", image: MEDIA.living },
@@ -16,25 +18,25 @@ const look: Record<number, { name: string; image: string }> = {
 
 <section class="sati-sec sati-cards-sec sati-ondark" id="sati-avail">
 	<div class="sati-wrap">
-		<p class="sati-kicker">{c.sold} of {c.total} sold</p>
-		<h2 class="sati-h2">{c.available.length} residences remain</h2>
+		<p class="sati-kicker">{tr("{sold} of {total} sold", { sold: c.sold, total: c.total })}</p>
+		<h2 class="sati-h2">{tr("{n} residences remain", { n: c.available.length })}</h2>
 		<div class="sati-cards">
 			{
 				c.byBeds.map((b) => (
 					<button type="button" class="sati-card" data-unit={`${b.beds} bedroom`} data-beds={String(b.beds)}>
 						<img src={img(look[b.beds].image, 1000)} alt="" loading="lazy" decoding="async" />
 						<span class="sati-card-ov" />
-						<span class="sati-card-top">{b.count} left</span>
+						<span class="sati-card-top">{tr("{n} left", { n: b.count })}</span>
 						<span class="sati-card-body">
-							<span class="sati-card-name">{look[b.beds].name}</span>
-							<span class="sati-card-size">{b.minSqm === b.maxSqm ? `${b.minSqm} sqm` : `${b.minSqm} to ${b.maxSqm} sqm`}</span>
-							<span class="sati-card-price">from THB {thbM(b.from)}</span>
-							<span class="sati-card-cta">Send me the prices</span>
+							<span class="sati-card-name">{tr(look[b.beds].name)}</span>
+							<span class="sati-card-size">{b.minSqm === b.maxSqm ? tr("{a} sqm", { a: b.minSqm }) : tr("{a} to {b} sqm", { a: b.minSqm, b: b.maxSqm })}</span>
+							<span class="sati-card-price">{tr("from THB {price}", { price: thbM(b.from) })}</span>
+							<span class="sati-card-cta">{tr("Send me the prices")}</span>
 						</span>
 					</button>
 				))
 			}
 		</div>
-		<p class="sati-note">Leasehold prices from Sudara's live price list. <a href="/pricing" style="color:inherit">See every residence and its price</a>.</p>
+		<p class="sati-note">{tr("Leasehold prices from Sudara's live price list.")} <a href={href("/pricing")} style="color:inherit">{tr("See every residence and its price")}</a>.</p>
 	</div>
 </section>

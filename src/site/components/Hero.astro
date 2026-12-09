@@ -1,6 +1,7 @@
 ---
 import { MEDIA, PROOF, SITE, img } from "../content";
 import { thbM, type Catalogue } from "../catalogue";
+import { site } from "../ctx";
 import LeadForm from "./LeadForm.astro";
 
 interface Props {
@@ -15,6 +16,7 @@ interface Props {
 	poster?: string;
 }
 const { c, h1, sub, cta, formTitle, formNote, submit, purpose, poster = MEDIA.poolAerial } = Astro.props;
+const { tr } = site(Astro);
 ---
 
 <section class="sati-hero sati-ondark">
@@ -36,9 +38,9 @@ const { c, h1, sub, cta, formTitle, formNote, submit, purpose, poster = MEDIA.po
 			<h1>{h1}</h1>
 			<p class="sati-sub">{sub}</p>
 			<dl class="sati-facts">
-				<div><dt>Leasehold from</dt><dd>THB {thbM(c.from)}</dd></div>
-				<div><dt>Residences left</dt><dd>{c.available.length} of {c.total}</dd></div>
-				<div><dt>Handover</dt><dd>{SITE.handover}</dd></div>
+				<div><dt>{tr("Leasehold from")}</dt><dd>THB {thbM(c.from)}</dd></div>
+				<div><dt>{tr("Residences left")}</dt><dd>{tr("{n} of {total}", { n: c.available.length, total: c.total })}</dd></div>
+				<div><dt>{tr("Handover")}</dt><dd>{SITE.handover}</dd></div>
 			</dl>
 			<button type="button" class="sati-btn sati-btn--light" data-scroll data-pos="hero">{cta}</button>
 		</div>
@@ -51,7 +53,7 @@ const { c, h1, sub, cta, formTitle, formNote, submit, purpose, poster = MEDIA.po
 <section class="sati-proof">
 	<div class="sati-wrap">
 		<ul>
-			{PROOF.map(([strong, rest]) => <li><b>{strong}</b>, {rest}</li>)}
+			{PROOF.map(([strong, rest]) => <li><b>{tr(strong)}</b>, {tr(rest)}</li>)}
 		</ul>
 	</div>
 </section>

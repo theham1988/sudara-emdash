@@ -6,6 +6,11 @@
  * Rental income is never promised and no yield figure is published.
  *
  * To add a page for a new keyword theme, add one object to LANDINGS. It is live at /<slug>.
+ *
+ * All copy here is English. Components pass it through tr() (see i18n.ts), which looks the exact
+ * English text up in src/site/i18n/<language>.json. After changing copy, run
+ * `node scripts/i18n-check.mjs` to see which translations need redoing. Keep "THB 1,234" amounts
+ * written exactly like that: the currency conversion finds them by that pattern.
  */
 
 export const SITE = {
@@ -164,6 +169,8 @@ export type SectionId =
 
 export interface Landing {
 	slug: string;
+	/** Short name of the page, for the footer menu and the breadcrumb. */
+	crumb: string;
 	/** Sent with every lead as `variant`, and to GTM. */
 	variant: string;
 	/** Google Ads ad group this page serves, for the people maintaining the account. */
@@ -204,6 +211,7 @@ const FLOOR_PLANS = {
 
 export const HOME: Landing = {
 	slug: "",
+	crumb: "",
 	variant: "home",
 	adGroup: "(home)",
 	title: "Sudara Residences Phuket | Leasehold Homes in Bangtao",
@@ -231,6 +239,7 @@ export const HOME: Landing = {
 export const LANDINGS: Landing[] = [
 	{
 		slug: "phuket-condos-for-sale",
+		crumb: "Phuket condos for sale",
 		variant: "phuket_condo",
 		adGroup: "AG_Phuket_Property",
 		title: "Phuket Condos for Sale in Bangtao | Sudara Residences",
@@ -257,6 +266,7 @@ export const LANDINGS: Landing[] = [
 	},
 	{
 		slug: "thailand-property-for-foreigners",
+		crumb: "Thailand property for foreigners",
 		variant: "thailand_property",
 		adGroup: "AG_Thailand_Property",
 		title: "Property in Thailand for Foreigners | Sudara Phuket",
@@ -282,6 +292,7 @@ export const LANDINGS: Landing[] = [
 	},
 	{
 		slug: "phuket-property-investment",
+		crumb: "Phuket property investment",
 		variant: "invest",
 		adGroup: "AG_Investment_Intl",
 		title: "Phuket Property Investment | Sudara Residences Bangtao",
@@ -313,6 +324,7 @@ export const LANDINGS: Landing[] = [
 	},
 	{
 		slug: "luxury-residences-bangtao",
+		crumb: "Luxury residences in Bangtao",
 		variant: "live",
 		adGroup: "AG_Luxury_Residences",
 		title: "Luxury Residences in Bangtao, Phuket | Sudara",
@@ -339,6 +351,7 @@ export const LANDINGS: Landing[] = [
 	},
 	{
 		slug: "holiday-home-phuket",
+		crumb: "A holiday home in Phuket",
 		variant: "holiday_home",
 		adGroup: "AG_Holiday_Home",
 		title: "Holiday Home in Phuket | Sudara Residences Bangtao",
@@ -365,6 +378,7 @@ export const LANDINGS: Landing[] = [
 	},
 	{
 		slug: "retire-in-phuket",
+		crumb: "Retire in Phuket",
 		variant: "retire",
 		adGroup: "AG_Holiday_Home (retirement keywords)",
 		title: "Retire in Phuket | Residences in Bangtao by Sudara",

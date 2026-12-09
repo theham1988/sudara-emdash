@@ -3,173 +3,91 @@ import Band from "../site/components/Band.astro";
 import Faq from "../site/components/Faq.astro";
 import Hero from "../site/components/Hero.astro";
 import Layout from "../site/components/Layout.astro";
+import LeaseCase from "../site/components/LeaseCase.astro";
 import Section from "../site/components/Section.astro";
-import { extras, fill, getCatalogue, thb, thbM } from "../site/catalogue";
+import { fill, getCatalogue } from "../site/catalogue";
 import { FAQS, MEDIA, SITE, img } from "../site/content";
+import { site } from "../site/ctx";
 
-// The case for buying leasehold at Sudara. Every figure is worked out from the live price list.
+// The case for buying leasehold at Sudara. Every figure is worked out from the live price list
+// (the three worked sections are in LeaseCase.astro).
 const c = await getCatalogue();
-const t = (s: string) => fill(s, c);
+const { tr } = site(Astro);
+// Translate first, then fill in the live figures.
+const t = (s: string) => fill(tr(s), c);
 const faqKeys = ["why", "freehold", "own", "after30", "sell", "costs", "income", "finance", "reserve", "remote"] as const;
-const faqs = faqKeys.map((k) => ({ ...FAQS[k], a: t(FAQS[k].a) }));
-const bedName = (n: number) => ["", "One bedroom", "Two bedrooms", "Three bedrooms"][n];
+const faqs = faqKeys.map((k) => ({ ...FAQS[k], q: tr(FAQS[k].q), a: t(FAQS[k].a) }));
 
-// Saving against the freehold price, on the least expensive residence of each size.
-const savings = c.byBeds
-	.filter((b) => b.fromFreehold)
-	.map((b) => ({ ...b, saving: (b.fromFreehold as number) - b.from }));
+const CTA = tr("Get the price list");
+const SUBMIT = tr("Send me the price list");
 
-// What that saving pays for, on the least expensive residence that lists both prices.
-const eg = savings[0];
-const egX = eg ? extras(eg.cheapest, c) : null;
-const egKit = eg ? eg.cheapest.furniture + eg.cheapest.houseware : 0;
-const egLeft = eg && egX ? eg.saving - egX.once - egKit : 0;
-const egYears = egX && egLeft > 0 ? Math.floor(egLeft / egX.camYearly) : 0;
-
-const CTA = "Get the price list";
-const SUBMIT = "Send me the price list";
+const gives = [
+	["A term you can plan around.", "30 years, renewable for 30 more, with the renewal written into the agreement."],
+	["Your name on the register.", "The lease is registered at the Land Office, so your rights are recognised by the Thai authorities. Registration follows about 90 days after full payment."],
+	["No quota to wait for.", "Leasehold is not limited by the 49% foreign ownership cap, so you can buy any residence that is available."],
+	["The right to sell.", "You can sell or transfer the lease, with a 1.1% transfer fee."],
+	["The right to rent it out.", "Through Sudara Rentals, or yourself for stays of a month or longer. Rental income is not guaranteed."],
+	["A low cost to register.", "Lease registration and stamp duty come to 1.1% of the price, once."],
+];
+const isNot = [
+	["It has a term", "A lease runs for a set number of years. Yours is 30, renewable for 30 more. Freehold has no end date, and that is what the higher price buys."],
+	["The contract matters", "Your rights are the ones written in the agreement and registered at the Land Office. Have your own lawyer review it. Sudara's lawyer sends it for exactly that before you sign."],
+	["Income is never promised", "Renting is optional and rental income is not guaranteed. Ask for the rental projection and test it against your own numbers."],
+];
 ---
 
 <Layout
-	title="Leasehold Property in Phuket: Is It Worth It? | Sudara"
+	title={tr("Leasehold Property in Phuket: Is It Worth It? | Sudara")}
 	description={t(
 		"Leasehold at Sudara Phuket costs {pct}% less than freehold for the same residence, registered in your name for 30 years and renewable for 30 more. The full case.",
 	)}
 	path="/leasehold"
 	variant="leasehold"
 	submit={SUBMIT}
-	success="Your price list is on its way. A Sudara advisor will contact you shortly."
+	success={tr("Your price list is on its way. A Sudara advisor will contact you shortly.")}
 	cta={CTA}
-	crumb="Why leasehold"
+	crumb={tr("Why leasehold")}
 	faqs={faqs}
 	preloadImage={img(MEDIA.balcony, 1500)}
 >
 	<Hero
 		c={c}
-		h1="Why leasehold at Sudara is worth it"
+		h1={tr("Why leasehold at Sudara is worth it")}
 		sub={t(
 			"The same residence, the same management and the same rental programme, for {pct}% less than the freehold price. Registered at the Land Office in your own name.",
 		)}
 		cta={CTA}
 		formTitle={CTA}
-		formNote="Leasehold prices, payment plan and floor plans, sent by email."
+		formNote={tr("Leasehold prices, payment plan and floor plans, sent by email.")}
 		submit={SUBMIT}
 		poster={MEDIA.balcony}
 	/>
 
-	<section class="sati-sec" id="sati-compare">
-		<div class="sati-wrap">
-			<div class="sati-ledger-head">
-				<h2 class="sati-h2">Freehold and leasehold at Sudara, side by side</h2>
-				<p class="sati-lede">
-					Leasehold is a different way to hold the same home. Nothing about the residence, the estate or who runs it
-					changes.
-				</p>
-			</div>
-			<table class="sati-table">
-				<thead>
-					<tr>
-						<th scope="col"><span class="sati-hp">What</span></th>
-						<th scope="col">Freehold</th>
-						<th scope="col" class="sati-win">Leasehold</th>
-					</tr>
-				</thead>
-				<tbody>
-					{
-						eg && (
-							<tr>
-								<th scope="row">Price of the same one-bedroom</th>
-								<td class="sati-num">THB {thb(eg.fromFreehold as number)}</td>
-								<td class="sati-win sati-num">
-									<b>THB {thb(eg.from)}</b>, {c.discountPct}% less
-								</td>
-							</tr>
-						)
-					}
-					<tr>
-						<th scope="row">Open to foreign buyers now</th>
-						<td>No. Foreign freehold is capped at 49% of the building and that share is taken</td>
-						<td class="sati-win"><b>Yes.</b> {c.available.length} residences</td>
-					</tr>
-					<tr>
-						<th scope="row">How long</th>
-						<td>No end date</td>
-						<td class="sati-win"><b>30 years, renewable for 30 more</b></td>
-					</tr>
-					<tr>
-						<th scope="row">Registered at the Land Office</th>
-						<td>Yes</td>
-						<td class="sati-win"><b>Yes</b>, in your own name</td>
-					</tr>
-					<tr>
-						<th scope="row">Can be sold or transferred</th>
-						<td>Yes</td>
-						<td class="sati-win"><b>Yes</b>, with a 1.1% transfer fee</td>
-					</tr>
-					<tr>
-						<th scope="row">The residence, the estate, the management</th>
-						<td>The same</td>
-						<td class="sati-win"><b>The same</b></td>
-					</tr>
-					<tr>
-						<th scope="row">Rental programme and owner stays</th>
-						<td>The same</td>
-						<td class="sati-win"><b>The same</b></td>
-					</tr>
-				</tbody>
-			</table>
-		</div>
-	</section>
-
-	<section class="sati-sec sati-estate" id="sati-saving">
-		<div class="sati-wrap">
-			<h2 class="sati-h2">What {c.discountPct}% comes to in baht</h2>
-			<p class="sati-lede">
-				The saving against the freehold price, on the least expensive residence of each size still available.
-			</p>
-			<ul class="sati-save">
-				{
-					savings.map((s) => (
-						<li>
-							<h3>{bedName(s.beds)}, {s.cheapest.sqm} sqm</h3>
-							<p class="sati-amt sati-num">THB {thbM(s.saving)}</p>
-							<p class="sati-num">
-								Leasehold THB {thb(s.from)}, against THB {thb(s.fromFreehold as number)} freehold.
-							</p>
-						</li>
-					))
-				}
-			</ul>
-			{
-				eg && egX && egYears > 0 && (
-					<p class="sati-note" style="font-size:17px;margin-top:40px;color:var(--ink)">
-						On that one-bedroom, the saving of THB {thb(eg.saving)} pays for lease registration (THB{" "}
-						{thb(egX.registration)}), the sinking fund (THB {thb(egX.sinkingFund)}) and the furniture and houseware
-						packages (THB {thb(egKit)}), and still leaves about {egYears} years of common area fees at today's rate.
-					</p>
-				)
-			}
-		</div>
-	</section>
+	<LeaseCase c={c} part="compare" />
+	<LeaseCase c={c} part="saving" />
 
 	<section class="sati-sec" id="sati-lease">
 		<div class="sati-wrap">
 			<div class="sati-intro-grid">
 				<div>
-					<h2 class="sati-h2">What a registered lease gives you</h2>
+					<h2 class="sati-h2">{tr("What a registered lease gives you")}</h2>
 					<p class="sati-lede">
-						The terms below come from Sudara's own buyer documents. Your agreement sets the final wording, and your
-						own lawyer reads it before you sign.
+						{
+							tr(
+								"The terms below come from Sudara's own buyer documents. Your agreement sets the final wording, and your own lawyer reads it before you sign.",
+							)
+						}
 					</p>
 					<button type="button" class="sati-link" data-scroll data-pos="lease">{CTA}</button>
 				</div>
 				<ul class="sati-points">
-					<li><b>A term you can plan around.</b> 30 years, renewable for 30 more, with the renewal written into the agreement.</li>
-					<li><b>Your name on the register.</b> The lease is registered at the Land Office, so your rights are recognised by the Thai authorities. Registration follows about 90 days after full payment.</li>
-					<li><b>No quota to wait for.</b> Leasehold is not limited by the 49% foreign ownership cap, so you can buy any residence that is available.</li>
-					<li><b>The right to sell.</b> You can sell or transfer the lease, with a 1.1% transfer fee.</li>
-					<li><b>The right to rent it out.</b> Through Sudara Rentals, or yourself for stays of a month or longer. Rental income is not guaranteed.</li>
-					<li><b>A low cost to register.</b> Lease registration and stamp duty come to 1.1% of the price, once.</li>
+					{
+						gives.map(([b, rest]) => (
+							<li>
+								<b>{tr(b)}</b> {tr(rest)}
+							</li>
+						))
+					}
 				</ul>
 			</div>
 		</div>
@@ -179,88 +97,32 @@ const SUBMIT = "Send me the price list";
 		<div class="sati-wrap">
 			<div class="sati-intro-grid">
 				<div>
-					<h2 class="sati-h2">What leasehold is not</h2>
-					<p class="sati-lede">A fair comparison includes the other side. These are the points to weigh.</p>
+					<h2 class="sati-h2">{tr("What leasehold is not")}</h2>
+					<p class="sati-lede">{tr("A fair comparison includes the other side. These are the points to weigh.")}</p>
 				</div>
 				<ul class="sati-terms">
-					<li>
-						<h3>It has a term</h3>
-						<p>A lease runs for a set number of years. Yours is 30, renewable for 30 more. Freehold has no end date, and that is what the higher price buys.</p>
-					</li>
-					<li>
-						<h3>The contract matters</h3>
-						<p>Your rights are the ones written in the agreement and registered at the Land Office. Have your own lawyer review it. Sudara's lawyer sends it for exactly that before you sign.</p>
-					</li>
-					<li>
-						<h3>Income is never promised</h3>
-						<p>Renting is optional and rental income is not guaranteed. Ask for the rental projection and test it against your own numbers.</p>
-					</li>
+					{
+						isNot.map(([h, p]) => (
+							<li>
+								<h3>{tr(h)}</h3>
+								<p>{tr(p)}</p>
+							</li>
+						))
+					}
 				</ul>
 			</div>
 		</div>
 	</section>
 
-	{
-		eg && egX && (
-			<section class="sati-sec sati-calc" id="sati-costs">
-				<div class="sati-wrap">
-					<div class="sati-calc-grid">
-						<div>
-							<h2 class="sati-h2">The cost of holding it, worked out</h2>
-							<p class="sati-lede">
-								For residence {eg.cheapest.code}, a {eg.cheapest.sqm} sqm one-bedroom.
-								<a href="/pricing#sati-costs">See the same for any residence</a>.
-							</p>
-						</div>
-						<div>
-							<table class="sati-table sati-num">
-								<tbody>
-									<tr>
-										<th scope="row">Leasehold price</th>
-										<td>{c.discountPct}% below the freehold price</td>
-										<td class="sati-r">THB {thb(eg.from)}</td>
-									</tr>
-									<tr>
-										<th scope="row">Lease registration and stamp duty</th>
-										<td>1.1% of the price, once</td>
-										<td class="sati-r">THB {thb(egX.registration)}</td>
-									</tr>
-									<tr>
-										<th scope="row">Sinking fund</th>
-										<td>THB {thb(c.sinking)} per sqm, once</td>
-										<td class="sati-r">THB {thb(egX.sinkingFund)}</td>
-									</tr>
-									<tr>
-										<th scope="row">Common area fee</th>
-										<td>THB {c.cam} per sqm a month, billed yearly</td>
-										<td class="sati-r">THB {thb(egX.camYearly)} a year</td>
-									</tr>
-								</tbody>
-								<tfoot>
-									<tr>
-										<td colspan="2">Paid once, on top of the price</td>
-										<td class="sati-r">THB {thb(egX.once)}</td>
-									</tr>
-								</tfoot>
-							</table>
-							<p class="sati-note">
-								The common area fee follows actual running costs and may change. Fees and taxes as at{" "}
-								{SITE.factsAsAt}.
-							</p>
-						</div>
-					</div>
-				</div>
-			</section>
-		)
-	}
+	<LeaseCase c={c} part="costs" />
 
 	<Section id="avail" c={c} cta={CTA} />
 	<Section id="buy" c={c} cta={CTA} />
 	<Section id="team" c={c} cta={CTA} />
 	<Faq
-		title="Leasehold questions, answered"
-		note={`Fees, taxes and dates as at ${SITE.factsAsAt}. Your agreements set the final terms.`}
+		title={tr("Leasehold questions, answered")}
+		note={`${tr("Fees, taxes and dates as at {date}.", { date: tr(SITE.factsAsAt) })} ${tr("Your agreements set the final terms.")}`}
 		items={faqs}
 	/>
-	<Band title="See the leasehold price of every residence still available" cta={CTA} />
+	<Band title={tr("See the leasehold price of every residence still available")} cta={CTA} />
 </Layout>

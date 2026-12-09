@@ -22,6 +22,8 @@ import { chromium } from "playwright-core";
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const BASE = (process.argv[2] || "http://localhost:4321").replace(/\/$/, "");
 const FALLBACK_ROUTES = ["/", "/pricing", "/leasehold", "/phuket-condos-for-sale"];
+// The browser asks for English, so English addresses are not redirected to another language.
+const LOCALE = "en-GB";
 const PHONE = { width: 390, height: 844 };
 
 async function answers(url) {
@@ -78,7 +80,9 @@ function hiddenOnScreen() {
 async function checkRoute(context, route) {
 	const page = await context.newPage();
 	const problems = new Set();
-	const res = await page.goto(BASE + route, { waitUntil: "load", timeout: 60000 });
+	// ?cc=GB: seen as a visitor from the United Kingdom, so every baht price also carries a converted
+	// figure. That is the widest a price gets, which is what can push a phone layout sideways.
+	const res = await page.goto(BASE + route + "?cc=GB", { waitUntil: "load", timeout: 60000 });
 	if (!res || res.status() >= 400) {
 		await page.close();
 		return [`HTTP ${res ? res.status() : "no response"}`];
@@ -115,21 +119,27 @@ try {
 		isMobile: true,
 		hasTouch: true,
 		reducedMotion: "no-preference",
+		locale: LOCALE,
 		userAgent:
 			"Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
 	});
 	const list = await routes();
 	console.log(`Phone check on ${BASE}, ${list.length} pages, ${PHONE.width}x${PHONE.height}, reduced motion off`);
-	for (const route of list) {
-		const problems = await checkRoute(context, route);
-		if (problems.length) {
-			failed += 1;
-			console.log(`FAIL ${route}`);
-			for (const p of problems) console.log(`     ${p}`);
-		} else {
-			console.log(`ok   ${route}`);
-		}
-	}
+	// Four pages at a time: every page exists once per language, so the list is long.
+	const queue = [...list];
+	await Promise.all(
+		Array.from({ length: 4 }, async () => {
+			for (let route = queue.shift(); route; route = queue.shift()) {
+				const problems = await checkRoute(context, route);
+				if (problems.length) {
+					failed += 1;
+					console.log([`FAIL ${route}`, ...problems.map((p) => `     ${p}`)].join("\n"));
+				} else {
+					console.log(`ok   ${route}`);
+				}
+			}
+		}),
+	);
 } catch (e) {
 	failed += 1;
 	console.error("Phone check could not run: " + (e && e.message ? e.message : e));

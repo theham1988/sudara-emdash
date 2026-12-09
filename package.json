@@ -10,8 +10,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && node scripts/check-mobile.mjs && wrangler deploy",
+    "deploy": "astro build && node scripts/i18n-check.mjs && node scripts/check-mobile.mjs && wrangler deploy",
     "check:mobile": "node scripts/check-mobile.mjs",
+    "check:i18n": "node scripts/i18n-check.mjs",
     "typecheck": "astro check"
   },
   "dependencies": {

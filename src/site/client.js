@@ -1,5 +1,5 @@
 (function(){
-var CFG={"variant":"invest","formId":"sudara_invest","endpoint":"https://sati-lead-gateway.hamza-06b.workers.dev","sitekey":"6LdczaYtAAAAALiS5m7qSigjNYcSDwBuwpu7hAol","langPhone":{"ru":"+7","fr":"+33","de":"+49","zh":"+86"},"codes":[["66","Thailand"],["7","Russia / Kazakhstan"],["33","France"],["49","Germany"],["41","Switzerland"],["32","Belgium"],["86","China"],["44","United Kingdom"],["1","United States / Canada"],["65","Singapore"],["852","Hong Kong"],["48","Poland"],["971","United Arab Emirates"],["61","Australia"],["91","India"],["93","Afghanistan"],["355","Albania"],["213","Algeria"],["376","Andorra"],["244","Angola"],["54","Argentina"],["374","Armenia"],["43","Austria"],["994","Azerbaijan"],["973","Bahrain"],["880","Bangladesh"],["375","Belarus"],["501","Belize"],["975","Bhutan"],["591","Bolivia"],["387","Bosnia and Herzegovina"],["267","Botswana"],["55","Brazil"],["673","Brunei"],["359","Bulgaria"],["855","Cambodia"],["237","Cameroon"],["238","Cabo Verde"],["56","Chile"],["57","Colombia"],["506","Costa Rica"],["225","Cote d'Ivoire"],["385","Croatia"],["53","Cuba"],["357","Cyprus"],["420","Czechia"],["243","DR Congo"],["45","Denmark"],["593","Ecuador"],["20","Egypt"],["503","El Salvador"],["372","Estonia"],["251","Ethiopia"],["679","Fiji"],["358","Finland"],["241","Gabon"],["220","Gambia"],["995","Georgia"],["233","Ghana"],["30","Greece"],["502","Guatemala"],["224","Guinea"],["592","Guyana"],["509","Haiti"],["504","Honduras"],["36","Hungary"],["354","Iceland"],["62","Indonesia"],["98","Iran"],["964","Iraq"],["353","Ireland"],["972","Israel"],["39","Italy"],["81","Japan"],["962","Jordan"],["254","Kenya"],["965","Kuwait"],["996","Kyrgyzstan"],["856","Laos"],["371","Latvia"],["961","Lebanon"],["218","Libya"],["423","Liechtenstein"],["370","Lithuania"],["352","Luxembourg"],["853","Macau"],["261","Madagascar"],["265","Malawi"],["60","Malaysia"],["960","Maldives"],["223","Mali"],["356","Malta"],["222","Mauritania"],["230","Mauritius"],["52","Mexico"],["373","Moldova"],["377","Monaco"],["976","Mongolia"],["382","Montenegro"],["212","Morocco"],["258","Mozambique"],["95","Myanmar"],["264","Namibia"],["977","Nepal"],["31","Netherlands"],["64","New Zealand"],["505","Nicaragua"],["227","Niger"],["234","Nigeria"],["389","North Macedonia"],["47","Norway"],["968","Oman"],["92","Pakistan"],["970","Palestine"],["507","Panama"],["675","Papua New Guinea"],["595","Paraguay"],["51","Peru"],["63","Philippines"],["351","Portugal"],["974","Qatar"],["40","Romania"],["250","Rwanda"],["966","Saudi Arabia"],["221","Senegal"],["381","Serbia"],["248","Seychelles"],["232","Sierra Leone"],["421","Slovakia"],["386","Slovenia"],["252","Somalia"],["27","South Africa"],["82","South Korea"],["34","Spain"],["94","Sri Lanka"],["249","Sudan"],["597","Suriname"],["46","Sweden"],["963","Syria"],["886","Taiwan"],["992","Tajikistan"],["255","Tanzania"],["228","Togo"],["216","Tunisia"],["90","Turkey"],["993","Turkmenistan"],["256","Uganda"],["380","Ukraine"],["598","Uruguay"],["998","Uzbekistan"],["58","Venezuela"],["84","Vietnam"],["967","Yemen"],["260","Zambia"],["263","Zimbabwe"]]};
+var CFG={"variant":"invest","formId":"sudara_invest","endpoint":"https://sati-lead-gateway.hamza-06b.workers.dev","sitekey":"6LdczaYtAAAAALiS5m7qSigjNYcSDwBuwpu7hAol","dial":{"TH":"66","US":"1","CA":"1","GB":"44","AU":"61","NZ":"64","SG":"65","HK":"852","MO":"853","CN":"86","TW":"886","IN":"91","MY":"60","ID":"62","PH":"63","VN":"84","JP":"81","KR":"82","AE":"971","SA":"966","QA":"974","KW":"965","IL":"972","TR":"90","RU":"7","KZ":"7","UA":"380","GE":"995","AM":"374","FR":"33","DE":"49","CH":"41","AT":"43","BE":"32","NL":"31","LU":"352","IT":"39","ES":"34","PT":"351","IE":"353","DK":"45","SE":"46","NO":"47","FI":"358","PL":"48","CZ":"420","HU":"36","RO":"40","BG":"359","GR":"30","ZA":"27","BR":"55","MX":"52"},"codes":[["66","Thailand"],["7","Russia / Kazakhstan"],["33","France"],["49","Germany"],["41","Switzerland"],["32","Belgium"],["86","China"],["44","United Kingdom"],["1","United States / Canada"],["65","Singapore"],["852","Hong Kong"],["48","Poland"],["971","United Arab Emirates"],["61","Australia"],["91","India"],["93","Afghanistan"],["355","Albania"],["213","Algeria"],["376","Andorra"],["244","Angola"],["54","Argentina"],["374","Armenia"],["43","Austria"],["994","Azerbaijan"],["973","Bahrain"],["880","Bangladesh"],["375","Belarus"],["501","Belize"],["975","Bhutan"],["591","Bolivia"],["387","Bosnia and Herzegovina"],["267","Botswana"],["55","Brazil"],["673","Brunei"],["359","Bulgaria"],["855","Cambodia"],["237","Cameroon"],["238","Cabo Verde"],["56","Chile"],["57","Colombia"],["506","Costa Rica"],["225","Cote d'Ivoire"],["385","Croatia"],["53","Cuba"],["357","Cyprus"],["420","Czechia"],["243","DR Congo"],["45","Denmark"],["593","Ecuador"],["20","Egypt"],["503","El Salvador"],["372","Estonia"],["251","Ethiopia"],["679","Fiji"],["358","Finland"],["241","Gabon"],["220","Gambia"],["995","Georgia"],["233","Ghana"],["30","Greece"],["502","Guatemala"],["224","Guinea"],["592","Guyana"],["509","Haiti"],["504","Honduras"],["36","Hungary"],["354","Iceland"],["62","Indonesia"],["98","Iran"],["964","Iraq"],["353","Ireland"],["972","Israel"],["39","Italy"],["81","Japan"],["962","Jordan"],["254","Kenya"],["965","Kuwait"],["996","Kyrgyzstan"],["856","Laos"],["371","Latvia"],["961","Lebanon"],["218","Libya"],["423","Liechtenstein"],["370","Lithuania"],["352","Luxembourg"],["853","Macau"],["261","Madagascar"],["265","Malawi"],["60","Malaysia"],["960","Maldives"],["223","Mali"],["356","Malta"],["222","Mauritania"],["230","Mauritius"],["52","Mexico"],["373","Moldova"],["377","Monaco"],["976","Mongolia"],["382","Montenegro"],["212","Morocco"],["258","Mozambique"],["95","Myanmar"],["264","Namibia"],["977","Nepal"],["31","Netherlands"],["64","New Zealand"],["505","Nicaragua"],["227","Niger"],["234","Nigeria"],["389","North Macedonia"],["47","Norway"],["968","Oman"],["92","Pakistan"],["970","Palestine"],["507","Panama"],["675","Papua New Guinea"],["595","Paraguay"],["51","Peru"],["63","Philippines"],["351","Portugal"],["974","Qatar"],["40","Romania"],["250","Rwanda"],["966","Saudi Arabia"],["221","Senegal"],["381","Serbia"],["248","Seychelles"],["232","Sierra Leone"],["421","Slovakia"],["386","Slovenia"],["252","Somalia"],["27","South Africa"],["82","South Korea"],["34","Spain"],["94","Sri Lanka"],["249","Sudan"],["597","Suriname"],["46","Sweden"],["963","Syria"],["886","Taiwan"],["992","Tajikistan"],["255","Tanzania"],["228","Togo"],["216","Tunisia"],["90","Turkey"],["993","Turkmenistan"],["256","Uganda"],["380","Ukraine"],["598","Uruguay"],["998","Uzbekistan"],["58","Venezuela"],["84","Vietnam"],["967","Yemen"],["260","Zambia"],["263","Zimbabwe"]]};
 var I18N={"en": {"err_name": "Please enter your full name.", "err_email": "Please enter a valid email address.", "err_phone": "Phone must be digits only, 6 to 15 characters.", "err_consent": "Please tick the consent box to continue.", "err_purpose": "Please choose one option.", "sending": "Sending...", "fail": "That did not send. Check your connection and try again.", "succ_title": "Thank you, {name}.", "succ_ref": "Reference {ref}", "submit": "Send me the price list", "succ_line": "Your price list is on its way. A Sudara advisor will contact you shortly."}};
 
 var root=document.getElementById('sati-lp');
@@ -7,6 +7,8 @@ if(root){
   /* per-page settings come from data attributes on #sati-lp (see Layout.astro) */
   CFG.variant=root.getAttribute('data-variant')||CFG.variant;
   CFG.formId=root.getAttribute('data-form-id')||CFG.formId;
+  /* the form's messages arrive in the page's language (Layout.astro) */
+  try{var MSG=JSON.parse(document.getElementById('sati-i18n').textContent);for(var mk in MSG)I18N.en[mk]=MSG[mk]}catch(e){}
   if(root.getAttribute('data-submit'))I18N.en.submit=root.getAttribute('data-submit');
   if(root.getAttribute('data-success'))I18N.en.succ_line=root.getAttribute('data-success');
 }
@@ -24,41 +26,17 @@ var store={};
 var ALIAS={utm_source:'src',utm_medium:'med',utm_campaign:'cmp'};
 TRACK.forEach(function(k){var v=param(k)||(ALIAS[k]?param(ALIAS[k]):'');try{if(v)sessionStorage.setItem('sati_'+k,v);store[k]=v||sessionStorage.getItem('sati_'+k)||''}catch(e){store[k]=v||''}});
 if(!store.utm_source&&(store.gclid||store.gbraid||store.wbraid)){store.utm_source='google';store.utm_medium='cpc'}
-var dispLang=(param('lang')||'').slice(0,2).toLowerCase();
-if(!I18N[dispLang])dispLang='en';
-var payloadLang=param('lang')||((navigator.language||'en').slice(0,2).toLowerCase());
-var L=I18N[dispLang]||I18N.en;
-function tr(k){return L[k]||I18N.en[k]||''}
-/* language swap */
-if(dispLang!=='en'){
-  root.setAttribute('lang',dispLang);
-  qa('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(L[k])el.textContent=L[k]});
-  qa('[data-i18n-html]').forEach(function(el){var k=el.getAttribute('data-i18n-html');if(L[k])el.innerHTML=L[k]});
-}
+/* the page is rendered in its language on the server; the lead carries that language */
+var dispLang=root.getAttribute('data-lang')||'en';
+var payloadLang=dispLang;
+var L=I18N.en;
+function tr(k){return L[k]||''}
 /* country codes */
 var sel=q('#sati-f-code');
 CFG.codes.forEach(function(c){var o=document.createElement('option');o.value='+'+c[0];o.textContent='+'+c[0]+' '+c[1];sel.appendChild(o)});
-sel.value=CFG.langPhone[dispLang]||'+66';
+/* preselect the dialling code of the country the visitor is in */
+sel.value='+'+(CFG.dial[root.getAttribute('data-country')||'']||'66');if(!sel.value)sel.value='+66';
 sel.addEventListener('change',function(){userTouchedCode=true});
-/* budget currency hint from visitor locale (approx FX, update rates as needed) */
-(function(){
-  var m=(navigator.language||'').match(/[-_]([A-Za-z]{2})\b/),region=m?m[1].toUpperCase():'';
-  if(region==='TH')return;
-  var EU={AT:1,BE:1,CY:1,DE:1,EE:1,ES:1,FI:1,FR:1,GR:1,HR:1,IE:1,IT:1,LT:1,LU:1,LV:1,MC:1,MT:1,NL:1,PT:1,SI:1,SK:1};
-  var byRegion={US:'USD',CA:'USD',GB:'GBP',CN:'CNY',HK:'HKD',AE:'AED',AU:'AUD',SG:'SGD',CH:'CHF',RU:'USD',IN:'USD'};
-  var byLang={ru:'USD',fr:'EUR',de:'EUR',zh:'CNY'};
-  var cur=region?(EU[region]?'EUR':byRegion[region]||'USD'):(byLang[dispLang]||'USD');
-  var RATES={USD:0.029,EUR:0.0265,GBP:0.0225,CNY:0.208,HKD:0.226,AED:0.106,AUD:0.0435,SGD:0.0372,CHF:0.0231};
-  var SYM={USD:'$',EUR:'\u20AC',GBP:'\u00A3',CNY:'\u00A5',HKD:'HK$',AED:'AED ',AUD:'A$',SGD:'S$',CHF:'CHF '};
-  var rate=RATES[cur];if(!rate)return;
-  function fmt(mTHB){var v=mTHB*1e6*rate;return v>=950000?(Math.round(v/5e4)*5e4/1e6).toFixed(2).replace(/0$/,'')+'M':Math.round(v/5e3)*5+'k'}
-  qa('.sati-pill[data-thb]').forEach(function(p){
-    var r=p.getAttribute('data-thb'),txt;
-    if(r.indexOf('+')>-1){txt='\u2248 '+SYM[cur]+fmt(parseFloat(r))+'+'}
-    else{var ab=r.split('-');txt='\u2248 '+SYM[cur]+fmt(parseFloat(ab[0]))+' - '+fmt(parseFloat(ab[1]))}
-    var s=document.createElement('span');s.className='sati-fx';s.textContent=txt;p.appendChild(s);
-  });
-})();
 /* pills */
 qa('.sati-pills').forEach(function(g){
   g.addEventListener('click',function(e){
@@ -211,7 +189,7 @@ function payload(token){
 }
 function onSuccess(data,pl){
   var ref=(data&&(data.lead_ref||data.ref||data.id))||'';
-  dl({event:'generate_lead',variant:V,purpose:pl.purpose,bedrooms:pl.bedrooms,budget:pl.budget,timeline:pl.timeline,lang:pl.lang,lead_ref:ref,value:1,currency:'THB',user_data:{email:pl.email,phone_number:pl.phone}});
+  dl({event:'generate_lead',variant:V,purpose:pl.purpose,bedrooms:pl.bedrooms,budget:pl.budget,timeline:pl.timeline,lang:pl.lang,display_currency:(window.satiFx&&window.satiFx.currency())||'THB',lead_ref:ref,value:1,currency:'THB',user_data:{email:pl.email,phone_number:pl.phone}});
   setLoading(false);renderSuccess(ref);
 }
 form.addEventListener('submit',function(e){
@@ -269,7 +247,7 @@ if(nx)nx.addEventListener('click',function(){
   var old=root.querySelector('#sati-step1 .sati-err');if(old)old.parentNode.removeChild(old);
   if(!pv('purpose')){
     var g=root.querySelector('.sati-pills[data-group="purpose"]'),d=document.createElement('div');
-    d.className='sati-err';d.setAttribute('role','alert');d.textContent='Please choose one option.';
+    d.className='sati-err';d.setAttribute('role','alert');d.textContent=(function(){try{return JSON.parse(document.getElementById('sati-i18n').textContent).err_purpose}catch(e){return 'Please choose one option.'}})();
     g.parentNode.appendChild(d);return;
   }
   window.dataLayer.push({event:'form_step',variant:V,step:2,purpose:pv('purpose'),bedrooms:pv('bedrooms'),budget:pv('budget'),timeline:pv('timeline')});
@@ -304,4 +282,94 @@ var tick=0;function sweep(){tick=0;var h=window.innerHeight;secs.forEach(functio
 window.addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(sweep)},{passive:true});
 /* anything still hidden after 4s on screen is shown, in case an observer never fires */
 setTimeout(function(){secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<window.innerHeight)s.classList.add('sati-seen')})},4000);
+})();
+
+/* Prices in the visitor's currency, next to the baht price.
+   The server sends today's rates and the currency for the visitor's country (Layout.astro, fx.ts).
+   Every "THB 1,234" or "THB 12.14M" on the page gets the converted figure after it, marked with the
+   "about" sign. The baht figure is never replaced: it is the price. The visitor's own choice (cookie
+   sati_cur) wins over the country. */
+(function(){
+var root=document.getElementById('sati-lp');if(!root||root.__satiFx)return;root.__satiFx=1;
+var FX;try{FX=JSON.parse(document.getElementById('sati-fx-data').textContent)}catch(e){return}
+if(!FX||!FX.per)return;
+var SYM={USD:'US$',EUR:'\u20AC',GBP:'\u00A3',AUD:'A$',SGD:'S$',HKD:'HK$',CNY:'CN\u00A5',INR:'\u20B9',MYR:'RM ',AED:'AED ',CHF:'CHF ',CAD:'C$',NZD:'NZ$',JPY:'JP\u00A5',KRW:'\u20A9'};
+function ok(c){return c==='THB'||(FX.per[c]>0&&SYM[c])}
+var m=document.cookie.match(/(?:^|;\s*)sati_cur=([A-Z]{3})/);
+var cur=m&&ok(m[1])?m[1]:(ok(FX.cur)?FX.cur:'USD');
+/* three significant figures: 12,139,628 baht is shown as about US$359,000, not US$358,512 */
+function round3(v){if(!(v>0))return 0;var p=Math.pow(10,Math.floor(Math.log(v)/Math.LN10)-2);return Math.round(v/p)*p}
+function num(v){
+  if(v>=1e6)return String(parseFloat((v/1e6).toPrecision(3)))+'M';
+  if(v>=100)return Math.round(v).toLocaleString('en-US');
+  return v.toFixed(2);
+}
+function fmt(thb){return '\u2248 '+SYM[cur]+num(thb*FX.per[cur]>=100?round3(thb*FX.per[cur]):thb*FX.per[cur])}
+var RE=/THB\s?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(M)?/g;
+function clear(scope){
+  Array.prototype.slice.call(scope.querySelectorAll('.sati-fxv')).forEach(function(e){e.parentNode.removeChild(e)});
+  scope.normalize();
+}
+function annotate(scope){
+  clear(scope);
+  if(cur==='THB')return;
+  var walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT,null),nodes=[],n;
+  while((n=walker.nextNode())){
+    if(n.nodeValue.indexOf('THB')===-1)continue;
+    var par=n.parentNode;
+    if(!par||!par.closest||par.closest('script,style,select,textarea,[data-nofx]'))continue;
+    nodes.push(n);
+  }
+  nodes.forEach(function(node){
+    var text=node.nodeValue,frag=document.createDocumentFragment(),last=0,hit;
+    RE.lastIndex=0;
+    while((hit=RE.exec(text))){
+      var thb=parseFloat(hit[1].replace(/,/g,''))*(hit[2]?1e6:1);
+      if(!(thb>0))continue;
+      var end=hit.index+hit[0].length;
+      frag.appendChild(document.createTextNode(text.slice(last,end)));
+      var sp=document.createElement('span');sp.className='sati-fxv';sp.textContent=fmt(thb);
+      frag.appendChild(sp);last=end;
+    }
+    if(!last)return;
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag,node);
+  });
+}
+/* budget pills carry a range in millions of baht ("10-15", "20+") */
+function budget(){
+  Array.prototype.slice.call(root.querySelectorAll('.sati-pill[data-thb]')).forEach(function(p){
+    var old=p.querySelector('.sati-fx');if(old)p.removeChild(old);
+    if(cur==='THB')return;
+    var r=p.getAttribute('data-thb'),rate=FX.per[cur];
+    function k(mTHB){var v=mTHB*1e6*rate;return v>=950000?String(parseFloat((v/1e6).toPrecision(3)))+'M':Math.round(v/5e3)*5+'k'}
+    var txt=r.indexOf('+')>-1?SYM[cur]+k(parseFloat(r))+'+':SYM[cur]+k(parseFloat(r.split('-')[0]))+' - '+k(parseFloat(r.split('-')[1]));
+    var s=document.createElement('span');s.className='sati-fx';s.textContent='\u2248 '+txt;p.appendChild(s);
+  });
+}
+function controls(){
+  Array.prototype.slice.call(root.querySelectorAll('[data-cur]')).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-cur')===cur?'true':'false')});
+  Array.prototype.slice.call(root.querySelectorAll('[data-cur-label]')).forEach(function(e){e.textContent=cur});
+  Array.prototype.slice.call(root.querySelectorAll('select[data-cur-select]')).forEach(function(e){e.value=cur});
+}
+function set(c,byUser){
+  if(!ok(c))return;
+  cur=c;
+  if(byUser){
+    document.cookie='sati_cur='+c+';path=/;max-age=31536000;samesite=lax';
+    (window.dataLayer=window.dataLayer||[]).push({event:'price_currency',currency:c});
+  }
+  annotate(root);budget();controls();
+}
+root.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-cur]');
+  if(b){set(b.getAttribute('data-cur'),true);var d=b.closest('details');if(d)d.open=false;return}
+  /* a click outside the open language and currency menu closes it */
+  Array.prototype.slice.call(root.querySelectorAll('details.sati-sw[open]')).forEach(function(d){if(!d.contains(e.target))d.open=false});
+});
+root.addEventListener('change',function(e){
+  if(e.target&&e.target.matches&&e.target.matches('select[data-cur-select]'))set(e.target.value,true);
+});
+window.satiFx={refresh:function(scope){annotate(scope||root)},currency:function(){return cur},set:function(c){set(c,true)}};
+set(cur,false);
 })();

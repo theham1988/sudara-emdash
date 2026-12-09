@@ -1,7 +1,11 @@
 ---
 import "../site.css";
 import "../extra.css";
-import { HOME, LANDINGS, MEDIA, NAV, SITE, img } from "../content";
+import { LANDINGS, MEDIA, NAV, SITE, img } from "../content";
+import { longDate } from "../catalogue";
+import { site } from "../ctx";
+import { CURRENCIES, getRates } from "../fx";
+import { LANGS, localPath } from "../i18n";
 
 interface Props {
 	title: string;
@@ -40,18 +44,22 @@ const {
 	solo = false,
 	overlay = false,
 } = Astro.props;
+const { lang, info, country, currency, tr, href } = site(Astro);
+const rates = await getRates();
 const nav = solo
 	? [
 			{ href: "#sati-avail", label: "Prices" },
 			{ href: "#sati-compare", label: "Why leasehold" },
 		]
-	: NAV;
+	: NAV.map((n) => ({ ...n, href: href(n.href) }));
 
 // Previews on workers.dev and localhost stay out of Google and do not load GTM, so they never
 // count as visits or conversions.
 const host = Astro.url.hostname;
 const staging = host.endsWith(".workers.dev") || host === "localhost" || host === "127.0.0.1";
-const canonical = `${SITE.origin}${path === "/" ? "/" : path}`;
+const canonical = `${SITE.origin}${href(path)}`;
+// Every language version of this page, for search engines and for the switch.
+const versions = LANGS.map((l) => ({ ...l, path: localPath(l.code, path) }));
 
 Astro.response.headers.set("Cache-Control", "public, max-age=300");
 if (staging) Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
@@ -73,7 +81,7 @@ if (crumb) {
 		"@context": "https://schema.org",
 		"@type": "BreadcrumbList",
 		itemListElement: [
-			{ "@type": "ListItem", position: 1, name: "Sudara Residences", item: `${SITE.origin}/` },
+			{ "@type": "ListItem", position: 1, name: "Sudara Residences", item: `${SITE.origin}${href("/")}` },
 			{ "@type": "ListItem", position: 2, name: crumb, item: canonical },
 		],
 	});
@@ -92,21 +100,45 @@ if (faqs.length) {
 
 const gtmHead = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${SITE.gtmId}');`;
 const footLinks = [
-	{ href: "/", label: "Home" },
-	...NAV,
-	...LANDINGS.map((l) => ({ href: `/${l.slug}`, label: l.h1.split(",")[0] })),
+	{ href: href("/"), label: tr("Home") },
+	...NAV.map((n) => ({ href: href(n.href), label: tr(n.label) })),
+	...LANDINGS.map((l) => ({ href: href(`/${l.slug}`), label: tr(l.crumb) })),
 ];
 const year = new Date().getFullYear();
+
+// Read by client.js: rates for showing prices in the visitor's currency, and the form's messages.
+const fxData = { cur: currency, date: rates.date, per: rates.per };
+const messages = {
+	err_name: tr("Please enter your full name."),
+	err_email: tr("Please enter a valid email address."),
+	err_phone: tr("Phone must be digits only, 6 to 15 characters."),
+	err_consent: tr("Please tick the consent box to continue."),
+	err_purpose: tr("Please choose one option."),
+	sending: tr("Sending..."),
+	fail: tr("That did not send. Check your connection and try again."),
+	succ_title: tr("Thank you, {name}."),
+	succ_ref: tr("Reference {ref}"),
+	video: tr("Video"),
+};
+const json = (o: object) => JSON.stringify(o).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={info.tag}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical} />
+		{
+			versions.length > 1 && (
+				<>
+					{versions.map((v) => <link rel="alternate" hreflang={v.tag} href={`${SITE.origin}${v.path}`} />)}
+					<link rel="alternate" hreflang="x-default" href={`${SITE.origin}${path}`} />
+				</>
+			)
+		}
 		{staging && <meta name="robots" content="noindex, nofollow" />}
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content={SITE.name} />
@@ -142,27 +174,69 @@ const year = new Date().getFullYear();
 		}
 		<div
 			id="sati-lp"
-			lang="en"
+			lang={info.tag}
+			data-lang={lang}
+			data-country={country}
 			data-variant={variant}
 			data-form-id={formId}
 			data-submit={submit}
 			data-success={success}
 			data-solo={solo ? "" : undefined}
 		>
-			<a class="sati-skip" href="#sati-main">Skip to content</a>
+			<a class="sati-skip" href="#sati-main">{tr("Skip to content")}</a>
 			<header class:list={["sati-top", "sati-ondark", { "sati-top--over": overlay }]}>
 				<div class="sati-wrap">
-					<a class="sati-top-logo" href={solo ? path : "/"} aria-label={`${SITE.name}, home`}>
+					<a class="sati-top-logo" href={href(solo ? path : "/")} aria-label={SITE.name}>
 						<img src={img(MEDIA.logo, 300)} alt={SITE.name} width="120" height="26" />
 					</a>
-					<nav class="sati-nav" aria-label="Main">
+					<nav class="sati-nav" aria-label={tr("Main")}>
 						{
 							nav.map((n) => (
-								<a href={n.href} aria-current={path === n.href ? "page" : undefined}>
-									{n.label}
+								<a href={n.href} aria-current={href(path) === n.href ? "page" : undefined}>
+									{tr(n.label)}
 								</a>
 							))
 						}
+						<details class="sati-sw">
+							<summary aria-label={tr("Language and currency")}>
+								{versions.length > 1 && <span class="sati-sw-l">{info.name}</span>}
+								{versions.length > 1 && <span class="sati-sw-s">{info.short}</span>}
+								<span data-cur-label>{currency}</span>
+							</summary>
+							<div class="sati-sw-panel" data-nofx>
+								{
+									versions.length > 1 && (
+										<>
+											<p class="sati-sw-h">{tr("Language")}</p>
+											<ul class="sati-sw-langs">
+												{versions.map((v) => (
+													<li>
+														<a
+															href={`${v.path}?hl=${v.code}`}
+															hreflang={v.tag}
+															lang={v.tag}
+															rel="nofollow"
+															aria-current={v.code === lang ? "true" : undefined}
+														>
+															{v.name}
+														</a>
+													</li>
+												))}
+											</ul>
+										</>
+									)
+								}
+								<p class="sati-sw-h">{tr("Show prices also in")}</p>
+								<div class="sati-sw-curs">
+									{CURRENCIES.map((c) => (
+										<button type="button" data-cur={c} aria-pressed={c === currency ? "true" : "false"}>
+											{c === "THB" ? tr("THB only") : c}
+										</button>
+									))}
+								</div>
+								<p class="sati-sw-note">{tr("Prices are set in Thai baht. Other currencies are a guide.")}</p>
+							</div>
+						</details>
 						<button type="button" class="sati-btn" data-scroll data-pos="header">{cta}</button>
 					</nav>
 				</div>
@@ -175,20 +249,48 @@ const year = new Date().getFullYear();
 			<footer class="sati-foot sati-ondark">
 				<div class="sati-wrap">
 					<img src={img(MEDIA.logo, 300)} alt={SITE.name} width="110" height="24" loading="lazy" />
-					<nav class="sati-foot-nav" aria-label="Pages">
+					<nav class="sati-foot-nav" aria-label={tr("Pages")}>
 						{footLinks.map((l) => <a href={l.href}>{l.label}</a>)}
 					</nav>
+					{
+						versions.length > 1 && (
+							<nav class="sati-foot-nav sati-foot-langs" aria-label={tr("Language")}>
+								{versions.map((v) => (
+									<a href={`${v.path}?hl=${v.code}`} hreflang={v.tag} lang={v.tag} rel="nofollow">
+										{v.name}
+									</a>
+								))}
+							</nav>
+						)
+					}
 					<p>
-						Sales gallery: {SITE.gallery}. Open {SITE.galleryHours}.
+						{tr("Sales gallery: {address}. Open {hours}.", { address: SITE.gallery, hours: tr(SITE.galleryHours) })}
 					</p>
 					<p>
-						Images are artist's impressions. Prices and availability come from Sudara's live price list and
-						change as residences sell. Fees, taxes and dates are as at {SITE.factsAsAt} and subject to change.
-						Rental income is not guaranteed. Your reservation agreement and definitive agreements set the final
-						terms. Nothing on this site is legal, tax or investment advice.
+						{
+							tr(
+								"Images are artist's impressions. Prices and availability come from Sudara's live price list and change as residences sell. Fees, taxes and dates are as at {date} and subject to change. Rental income is not guaranteed. Your reservation agreement and definitive agreements set the final terms. Nothing on this site is legal, tax or investment advice.",
+								{ date: tr(SITE.factsAsAt) },
+							)
+						}
 					</p>
 					<p>
-						<a href={SITE.privacyUrl} target="_blank" rel="noopener">Privacy Policy</a> &nbsp; &copy; {year}
+						{
+							tr(
+								"Prices are set and payable in Thai baht. Figures shown in other currencies are converted at the European Central Bank reference rate of {date} and rounded. They are a guide, not a quote.",
+								{ date: longDate(rates.date, info.locale) },
+							)
+						}
+						{
+							lang !== "en" &&
+								" " +
+									tr(
+										"This page is a translation. Where it differs from the English version, the English version and your agreements apply.",
+									)
+						}
+					</p>
+					<p>
+						<a href={SITE.privacyUrl} target="_blank" rel="noopener">{tr("Privacy Policy")}</a> &nbsp; &copy; {year}
 						Sudara Phuket, {SITE.company}
 					</p>
 				</div>
@@ -198,6 +300,8 @@ const year = new Date().getFullYear();
 				<button type="button" class="sati-btn" data-scroll data-pos="sticky_bar">{cta}</button>
 			</div>
 		</div>
+		<script is:inline type="application/json" id="sati-fx-data" set:html={json(fxData)} />
+		<script is:inline type="application/json" id="sati-i18n" set:html={json(messages)} />
 		<script>
 			import "../client.js";
 		</script>
